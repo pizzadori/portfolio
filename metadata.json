@@ -1,0 +1,6 @@
+{
+  "name": "최우진 | 포트폴리오 & 지식그래프 아카이브",
+  "description": "고려대학교 한문학과·산업경영공학 최우진의 학업, 프로젝트, 디지털인문학 지식그래프 아카이브 포트폴리오",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

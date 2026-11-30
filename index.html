@@ -1,0 +1,4026 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- =========================================================================
+       [1] 검색 엔진 및 LinkedIn 공유 최적화 (SEO & Open Graph 메타데이터)
+       ※ GitHub Pages 배포 후 실제 URL이 확정되면 og:url과 canonical을 수정하세요.
+       ========================================================================= -->
+  <title>최우진 | 포트폴리오 &amp; 지식그래프 아카이브</title>
+  <meta name="description" content="고려대학교 한문학과·산업경영공학 최우진의 학업, 프로젝트, 디지털인문학 지식그래프 아카이브 포트폴리오" />
+  <meta name="author" content="최우진 (Choi Woojin)" />
+  <meta name="robots" content="index, follow" />
+
+  <!-- LinkedIn / Open Graph 공유 메타데이터 -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta property="og:title" content="최우진 | 포트폴리오 &amp; 지식그래프 아카이브" />
+  <meta property="og:description" content="고려대학교 한문학과·산업경영공학 최우진의 학업, 활동, 프로젝트 및 Neo4j 지식그래프 분석 아카이브입니다." />
+  <!-- 실제 GitHub Pages 배포 주소를 아래 content="" 안에 입력하세요 (예: https://username.github.io/portfolio/) -->
+  <!-- <meta property="og:url" content="https://YOUR_GITHUB_USERNAME.github.io/YOUR_REPO/" /> -->
+  <!-- <link rel="canonical" href="https://YOUR_GITHUB_USERNAME.github.io/YOUR_REPO/" /> -->
+
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="최우진 | 포트폴리오 &amp; 지식그래프 아카이브" />
+  <meta name="twitter:description" content="고려대학교 한문학과·산업경영공학 최우진의 개인 포트폴리오 및 Neo4j 지식그래프 아카이브" />
+
+  <!-- 최소한의 웹폰트 CDN (오프라인/로컬 실행 시에도 시스템 기본 서체로 정상 표시됨) -->
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" />
+
+  <!--
+  =============================================================================
+  [유지보수 및 업데이트 가이드]
+  이 웹사이트는 단일 index.html 파일로 구성되어 있으며, 별도 빌드나 서버 없이
+  GitHub Pages 및 로컬 브라우저에서 즉시 실행됩니다.
+  콘텐츠를 수정할 때는 HTML 구조를 건드릴 필요 없이 아래 <script> 내부의
+  `PORTFOLIO_DATA` 객체만 수정하면 모든 화면에 자동으로 반영됩니다.
+
+  1. 자기소개 수정 방법
+     - `PORTFOLIO_DATA.profile` 객체의 `name`, `englishName`, `affiliation`,
+       `headline`, `bio`, `careerFocus`, `interests` 항목을 수정하세요.
+
+  2. 새로운 경력 추가 방법
+     - `PORTFOLIO_DATA.experiences` 배열에 아래 형식의 객체를 추가하세요.
+       {
+         id: "EXP001",
+         role: "직무 또는 역할",
+         organization: "기관/기업명",
+         period: "2026.07 ~ 2026.08",
+         sortDate: "2026-08",
+         type: "인턴십",
+         summary: "담당 업무 및 주요 기여 요약",
+         highlights: ["성과 1", "성과 2"]
+       }
+     - 추가 즉시 자기소개 페이지의 '주요 경력'과 '경력 및 활동 타임라인(최신순)'에 반영됩니다.
+
+  3. 새로운 프로젝트 추가 방법
+     - `PORTFOLIO_DATA.projects` 배열에 고유 `id`("PRJ003" 등)를 가진 객체를 추가하세요.
+     - `category`, `year`, `status`, `sortDate`를 지정하면 프로젝트 페이지의 검색,
+       카테고리 필터, 연도별 필터, 진행 상태 필터, 최신순/과거순 정렬에 자동 연동됩니다.
+
+  4. 연락처 수정 방법
+     - `PORTFOLIO_DATA.contacts` 객체에서 `email`, `linkedinUrl`, `githubUrl`,
+       `instagramUrl`, `wikiUrl` 등을 수정하세요.
+     - URL이 빈 문자열("")인 항목은 링크 버튼이 비활성 안내로 표시되며,
+       실제 URL을 입력하면 즉시 클릭 가능한 외부 링크로 활성화됩니다.
+
+  5. Neo4j 데이터 업데이트 방법
+     - `PORTFOLIO_DATA.graphData` 객체의 `nodes`와 `relationships` 배열을 교체하세요.
+     - Neo4j Browser에서 내보낸 JSON 라인 형식([ { data: "..." } ])이나
+       { nodes: [...], relationships: [...] } 형식 모두 자동 파싱을 지원합니다.
+
+  6. 디자인 색상 변경 방법
+     - 아래 <style> 최상단의 `:root` CSS 변수(`--bg-canvas`, `--bg-dark`,
+       `--text-primary`, `--accent` 등)의 색상 코드만 변경하면 전체 사이트에 일괄 적용됩니다.
+
+  7. GitHub Pages 배포 방법
+     1) GitHub에서 새 저장소(예: `portfolio` 또는 `username.github.io`)를 생성합니다.
+     2) 이 `index.html` 파일을 저장소 루트에 업로드(커밋)합니다.
+     3) 저장소의 Settings > Pages 메뉴에서 Source를 `Deploy from a branch`,
+        Branch를 `main` / `/ (root)`로 선택하고 Save를 누릅니다.
+     4) 약 1~2분 후 생성되는 URL을 상단 `<meta property="og:url">`에 반영하고
+        LinkedIn 프로필의 웹사이트/포트폴리오 링크에 등록하세요.
+  =============================================================================
+  -->
+
+  <style>
+    /* =========================================================================
+       [디자인 시스템 변수] 색상, 글꼴, 여백은 아래 :root 변수로 일괄 제어됩니다.
+       ========================================================================= */
+    :root {
+      /* 60-30-10 아키텍처 모노크롬 팔레트 (레퍼런스 기준) */
+      --bg-canvas: #F2F2F2;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #EAEAEA;
+      --bg-dark: #2B2B2B;
+      --bg-dark-elevated: #363636;
+      --bg-dark-hover: #424242;
+
+      --text-primary: #1F1F1F;
+      --text-secondary: #525252;
+      --text-muted: #707070;
+      --text-on-dark: #F7F7F7;
+      --text-on-dark-muted: #B8B8B8;
+
+      --border-hairline: #E0E0E0;
+      --border-strong: #C4C4C4;
+      --border-on-dark: rgba(255, 255, 255, 0.22);
+
+      --accent: #1F1F1F;
+      --accent-hover: #000000;
+      --accent-subtle: #E5E5E5;
+
+      /* 그래프 노드 유형별 정제된 에디토리얼 팔레트 */
+      --node-festival: #1F1F1F;
+      --node-day: #525866;
+      --node-artist: #A14E22;
+      --node-student: #1D635B;
+      --node-org: #28518A;
+
+      /* 관계 유형 색상 */
+      --edge-has-day: #8C8C8C;
+      --edge-performed: #B86B43;
+      --edge-booth: #4B7888;
+
+      /* 서체 */
+      --font-display: 'Plus Jakarta Sans', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+      --font-body: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+      /* 여백 및 규격 */
+      --container-max: 1240px;
+      --header-height: 68px;
+      --radius-none: 0px;
+      --radius-sm: 2px;
+      --radius-md: 4px;
+      --shadow-frame: 0 14px 34px -16px rgba(0, 0, 0, 0.12);
+      --shadow-card: 0 2px 10px rgba(0, 0, 0, 0.04);
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      font-size: 15px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 0;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--text-primary);
+      outline-offset: 2px;
+    }
+
+    .dark-surface :focus-visible {
+      outline-color: #FFFFFF;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* =========================================================================
+       [공통 레이아웃 및 헤더]
+       ========================================================================= */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background-color: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .header-inner {
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 24px;
+      height: var(--header-height);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand-home-btn {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 10px;
+      min-height: 44px;
+      padding: 4px 0;
+      white-space: nowrap;
+      flex-shrink: 0;
+      text-align: left;
+    }
+
+    .brand-wordmark {
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    .brand-sub {
+      font-family: var(--font-display);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .main-nav {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .nav-link {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 0 2px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: color 150ms var(--ease-out);
+    }
+
+    .nav-link:hover {
+      color: var(--text-primary);
+    }
+
+    .nav-link::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 2px;
+      background-color: var(--text-primary);
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform 180ms var(--ease-out);
+    }
+
+    .nav-link.is-active {
+      color: var(--text-primary);
+      font-weight: 700;
+    }
+
+    .nav-link.is-active::after {
+      transform: scaleX(1);
+    }
+
+    .nav-en {
+      font-family: var(--font-display);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      letter-spacing: 0.02em;
+    }
+
+    .nav-link.is-active .nav-en {
+      color: var(--text-secondary);
+    }
+
+    /* 메인 컨테이너 */
+    .main-shell {
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 32px 24px 72px;
+    }
+
+    .page-view {
+      display: none;
+    }
+
+    .page-view.is-active {
+      display: block;
+      animation: viewFadeIn 200ms var(--ease-out);
+    }
+
+    @keyframes viewFadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .page-view.is-active { animation: none; }
+      * { transition-duration: 0.01ms !important; }
+    }
+
+    /* 공통 섹션 아키텍처 프레임 */
+    .board-section {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      box-shadow: var(--shadow-card);
+      padding: 40px;
+      margin-bottom: 28px;
+    }
+
+    .board-section-dark {
+      background-color: var(--bg-dark);
+      color: var(--text-on-dark);
+      border: 1px solid #222222;
+      box-shadow: var(--shadow-frame);
+    }
+
+    .section-header-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 18px;
+      margin-bottom: 28px;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .section-kicker-wrap {
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+    }
+
+    .section-index {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      letter-spacing: 0.04em;
+    }
+
+    .section-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      text-wrap: balance;
+    }
+
+    .section-en-label {
+      font-family: var(--font-display);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    /* 버튼 공통 */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 40px;
+      padding: 9px 18px;
+      font-size: 13px;
+      font-weight: 600;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background-color 150ms var(--ease-out), color 150ms var(--ease-out), border-color 150ms var(--ease-out);
+    }
+
+    .btn-primary {
+      background-color: var(--text-primary);
+      color: #FFFFFF;
+      border-color: var(--text-primary);
+    }
+
+    .btn-primary:hover {
+      background-color: #000000;
+      border-color: #000000;
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+    }
+
+    .btn-outline:hover {
+      background-color: var(--bg-subtle);
+      border-color: var(--text-primary);
+    }
+
+    .btn-on-dark-primary {
+      background-color: #FFFFFF;
+      color: var(--bg-dark);
+      border-color: #FFFFFF;
+    }
+
+    .btn-on-dark-primary:hover {
+      background-color: #E5E5E5;
+    }
+
+    .btn-on-dark-outline {
+      background-color: transparent;
+      color: #FFFFFF;
+      border-color: rgba(255, 255, 255, 0.4);
+    }
+
+    .btn-on-dark-outline:hover {
+      background-color: rgba(255, 255, 255, 0.1);
+      border-color: #FFFFFF;
+    }
+
+    /* =========================================================================
+       [PAGE 01. 자기소개 (About) - 레퍼런스 기반 아키텍처 히어로 & 에디토리얼]
+       ========================================================================= */
+    .hero-frame {
+      position: relative;
+      padding: 44px 48px;
+      background:
+        linear-gradient(135deg, rgba(255, 255, 255, 0.03) 0%, rgba(255, 255, 255, 0) 55%),
+        repeating-linear-gradient(
+          90deg,
+          rgba(255, 255, 255, 0.018) 0px,
+          rgba(255, 255, 255, 0.018) 1px,
+          transparent 1px,
+          transparent 64px
+        ),
+        var(--bg-dark);
+      color: var(--text-on-dark);
+      box-shadow: var(--shadow-frame);
+      margin-bottom: 28px;
+    }
+
+    /* 레퍼런스 상단 슬라이드의 상·하단 화이트 아키텍처 라인 재현 */
+    .hero-arch-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding-bottom: 18px;
+      border-bottom: 1.5px solid rgba(255, 255, 255, 0.72);
+      margin-bottom: 36px;
+    }
+
+    .hero-arch-kicker {
+      font-family: var(--font-display);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-on-dark-muted);
+    }
+
+    .hero-arch-right-label {
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-on-dark);
+      white-space: nowrap;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr);
+      gap: 44px;
+      align-items: stretch;
+    }
+
+    .hero-name-row {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 10px;
+    }
+
+    .hero-name {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(2.25rem, 4vw, 3.25rem);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      color: #FFFFFF;
+    }
+
+    .hero-en-name {
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-on-dark-muted);
+    }
+
+    .hero-affiliation {
+      margin: 0 0 20px;
+      font-size: 16px;
+      font-weight: 600;
+      color: #E2E2E2;
+    }
+
+    .hero-bio {
+      margin: 0 0 28px;
+      font-size: 15px;
+      line-height: 1.75;
+      color: #D0D0D0;
+      max-width: 60ch;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .hero-spec-panel {
+      background-color: var(--bg-dark-elevated);
+      border: 1px solid var(--border-on-dark);
+      padding: 24px 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .hero-spec-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-on-dark-muted);
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-on-dark);
+    }
+
+    .hero-spec-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 12px;
+    }
+
+    .hero-spec-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+      font-size: 13.5px;
+    }
+
+    .hero-spec-key {
+      color: var(--text-on-dark-muted);
+      flex-shrink: 0;
+    }
+
+    .hero-spec-val {
+      color: #FFFFFF;
+      font-weight: 600;
+      text-align: right;
+    }
+
+    .hero-arch-bottom {
+      margin-top: 34px;
+      padding-top: 18px;
+      border-top: 1.5px solid rgba(255, 255, 255, 0.45);
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .hero-kpi-item {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .hero-kpi-num {
+      font-family: var(--font-mono);
+      font-size: 26px;
+      font-weight: 600;
+      line-height: 1.15;
+      color: #FFFFFF;
+    }
+
+    .hero-kpi-label {
+      font-size: 12.5px;
+      color: var(--text-on-dark-muted);
+    }
+
+    /* About 2컬럼 그리드 */
+    .two-col-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 28px;
+      margin-bottom: 28px;
+    }
+
+    .two-col-grid > .board-section {
+      margin-bottom: 0;
+    }
+
+    /* 학력 / 경력 리스트 */
+    .record-list {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .record-item {
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .record-item:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .record-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .record-period {
+      font-family: var(--font-mono);
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .record-title {
+      margin: 0 0 4px;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .record-sub {
+      margin: 0 0 8px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .record-desc {
+      margin: 0;
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    /* 레퍼런스 스타일의 명암 교차 3열 역량/인사이트 카드 */
+    .contrast-triad {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .contrast-card {
+      padding: 28px 24px;
+      border: 1px solid var(--border-hairline);
+      background-color: var(--bg-surface);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .contrast-card.is-dark {
+      background-color: var(--bg-dark);
+      color: var(--text-on-dark);
+      border-color: var(--bg-dark);
+    }
+
+    .contrast-card-index {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .contrast-card.is-dark .contrast-card-index {
+      color: var(--text-on-dark-muted);
+    }
+
+    .contrast-card-title {
+      margin: 0 0 10px;
+      font-family: var(--font-display);
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .contrast-card-desc {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: var(--text-secondary);
+    }
+
+    .contrast-card.is-dark .contrast-card-desc {
+      color: #D2D2D2;
+    }
+
+    .contrast-card-list {
+      margin: 12px 0 0;
+      padding: 12px 0 0;
+      border-top: 1px solid var(--border-hairline);
+      list-style: none;
+      display: grid;
+      gap: 6px;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .contrast-card.is-dark .contrast-card-list {
+      border-top-color: var(--border-on-dark);
+      color: #D8D8D8;
+    }
+
+    /* 타임라인 (최신순) */
+    .timeline-list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .timeline-row {
+      display: grid;
+      grid-template-columns: 160px minmax(0, 1fr);
+      gap: 24px;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .timeline-row:first-child {
+      padding-top: 4px;
+    }
+
+    .timeline-row:last-child {
+      padding-bottom: 4px;
+      border-bottom: none;
+    }
+
+    .timeline-date-col {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .timeline-period {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .timeline-kind {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .timeline-body-title {
+      margin: 0 0 4px;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .timeline-body-org {
+      margin: 0 0 8px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .timeline-body-desc {
+      margin: 0;
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.65;
+    }
+
+    /* 관심 분야 및 위키 프로필 메타 그리드 */
+    .keyval-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px 24px;
+    }
+
+    .keyval-cell {
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .keyval-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .keyval-value {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    /* 빈 상태 안내 블록 */
+    .archive-empty-note {
+      padding: 20px 22px;
+      background-color: var(--bg-canvas);
+      border: 1px dashed var(--border-strong);
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    /* 연락처 섹션 */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .contact-card {
+      padding: 20px 22px;
+      border: 1px solid var(--border-hairline);
+      background-color: var(--bg-surface);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      transition: border-color 150ms var(--ease-out), background-color 150ms var(--ease-out);
+    }
+
+    .contact-card.is-link:hover {
+      border-color: var(--text-primary);
+      background-color: #FAFAFA;
+    }
+
+    .contact-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .contact-value {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--text-primary);
+      word-break: break-all;
+    }
+
+    .contact-value.is-unconfigured {
+      color: var(--text-muted);
+      font-weight: 500;
+      font-size: 13.5px;
+    }
+
+    .contact-action-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    /* =========================================================================
+       [PAGE 02. 프로젝트 (Projects)]
+       ========================================================================= */
+    .filter-toolbar {
+      display: grid;
+      grid-template-columns: minmax(220px, 1.4fr) repeat(3, minmax(130px, 0.7fr)) auto;
+      gap: 12px;
+      align-items: end;
+      padding: 20px 24px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      margin-bottom: 24px;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .field-control {
+      height: 40px;
+      padding: 0 12px;
+      background-color: #FFFFFF;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      font-size: 13.5px;
+      color: var(--text-primary);
+      transition: border-color 150ms var(--ease-out);
+    }
+
+    .field-control:focus {
+      outline: none;
+      border-color: var(--text-primary);
+    }
+
+    .projects-summary-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .category-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .seg-btn {
+      min-height: 36px;
+      padding: 6px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      background-color: var(--bg-subtle);
+      border: 1px solid transparent;
+      border-radius: var(--radius-sm);
+      white-space: nowrap;
+      transition: background-color 150ms var(--ease-out), color 150ms var(--ease-out);
+    }
+
+    .seg-btn:hover {
+      color: var(--text-primary);
+    }
+
+    .seg-btn.is-active {
+      background-color: var(--bg-dark);
+      color: #FFFFFF;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    /* 타이포그래피 중심 프로젝트 카드 */
+    .project-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      box-shadow: var(--shadow-card);
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 22px;
+      transition: border-color 180ms var(--ease-out), transform 180ms var(--ease-out);
+    }
+
+    .project-card:hover {
+      border-color: var(--text-primary);
+      transform: translateY(-2px);
+    }
+
+    .project-card-top-rule {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-hairline);
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .project-meta-line {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .project-status-text {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .project-title-btn {
+      text-align: left;
+      display: block;
+      width: 100%;
+      margin: 14px 0 8px;
+    }
+
+    .project-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 21px;
+      font-weight: 700;
+      line-height: 1.3;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      text-wrap: balance;
+    }
+
+    .project-subtitle {
+      margin: 6px 0 0;
+      font-size: 13px;
+      color: var(--text-muted);
+      font-family: var(--font-display);
+    }
+
+    .project-summary {
+      margin: 12px 0 18px;
+      font-size: 14.5px;
+      line-height: 1.65;
+      color: var(--text-secondary);
+    }
+
+    .project-fact-grid {
+      display: grid;
+      gap: 10px;
+      padding: 16px 0;
+      border-top: 1px solid var(--border-hairline);
+      border-bottom: 1px solid var(--border-hairline);
+      font-size: 13.5px;
+    }
+
+    .project-fact-row {
+      display: grid;
+      grid-template-columns: 84px minmax(0, 1fr);
+      gap: 12px;
+    }
+
+    .project-fact-key {
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .project-fact-val {
+      color: var(--text-primary);
+    }
+
+    .project-card-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .project-footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* =========================================================================
+       [프로젝트 상세 모달]
+       ========================================================================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background-color: rgba(18, 18, 18, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      overflow-y: auto;
+    }
+
+    .modal-backdrop.is-open {
+      display: flex;
+    }
+
+    .modal-dialog {
+      background-color: #FFFFFF;
+      width: 100%;
+      max-width: 920px;
+      max-height: 90vh;
+      overflow-y: auto;
+      border: 1px solid var(--border-strong);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
+    }
+
+    .modal-head {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background-color: var(--bg-dark);
+      color: #FFFFFF;
+      padding: 24px 32px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .modal-close-btn {
+      min-width: 40px;
+      min-height: 40px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      color: #FFFFFF;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .modal-close-btn:hover {
+      background-color: rgba(255, 255, 255, 0.14);
+    }
+
+    .modal-body {
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .detail-block-title {
+      margin: 0 0 12px;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-primary);
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .data-table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border-hairline);
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      text-align: left;
+    }
+
+    .data-table th,
+    .data-table td {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .data-table th {
+      background-color: var(--bg-canvas);
+      font-weight: 700;
+      color: var(--text-primary);
+      white-space: nowrap;
+    }
+
+    .data-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .data-table .num {
+      text-align: right;
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .cypher-box {
+      background-color: #242424;
+      color: #EDEDED;
+      padding: 16px 18px;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      line-height: 1.55;
+      overflow-x: auto;
+      margin: 8px 0 0;
+      border: 1px solid #1A1A1A;
+    }
+
+    .cypher-item {
+      border: 1px solid var(--border-hairline);
+      padding: 14px 16px;
+      margin-bottom: 10px;
+    }
+
+    .cypher-item-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+
+    /* =========================================================================
+       [PAGE 03. 데이터 탐색 (Data Explorer - Neo4j 그래프)]
+       ========================================================================= */
+    .explorer-intro-bar {
+      background-color: var(--bg-dark);
+      color: var(--text-on-dark);
+      padding: 26px 32px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .explorer-stats-strip {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .stat-tile {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .stat-tile.is-primary {
+      background-color: var(--bg-dark);
+      color: #FFFFFF;
+      border-color: var(--bg-dark);
+    }
+
+    .stat-tile-num {
+      font-family: var(--font-mono);
+      font-size: 22px;
+      font-weight: 600;
+      line-height: 1.15;
+    }
+
+    .stat-tile-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .stat-tile.is-primary .stat-tile-label {
+      color: var(--text-on-dark-muted);
+    }
+
+    .swatch-sq {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      flex-shrink: 0;
+    }
+
+    .explorer-controls {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      padding: 18px 22px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .explorer-controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .explorer-filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .explorer-group-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-right: 4px;
+      white-space: nowrap;
+    }
+
+    .explorer-workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 360px;
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    .graph-stage-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      min-height: 640px;
+      position: relative;
+    }
+
+    .graph-stage-topbar {
+      padding: 12px 18px;
+      border-bottom: 1px solid var(--border-hairline);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background-color: #FAFAFA;
+    }
+
+    .graph-legend {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .legend-line {
+      display: inline-block;
+      width: 16px;
+      height: 2px;
+    }
+
+    .graph-toolbar-btns {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .icon-tool-btn {
+      min-height: 34px;
+      padding: 0 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      border: 1px solid var(--border-strong);
+      background-color: #FFFFFF;
+      color: var(--text-primary);
+      border-radius: var(--radius-sm);
+      white-space: nowrap;
+    }
+
+    .icon-tool-btn:hover {
+      background-color: var(--bg-subtle);
+    }
+
+    .icon-tool-btn.is-active {
+      background-color: var(--bg-dark);
+      color: #FFFFFF;
+      border-color: var(--bg-dark);
+    }
+
+    .graph-viewport-wrap {
+      position: relative;
+      flex: 1;
+      min-height: 540px;
+      overflow: hidden;
+      background-color: #FCFCFC;
+      background-image:
+        radial-gradient(#E3E3E3 1px, transparent 1px);
+      background-size: 24px 24px;
+      touch-action: none;
+      cursor: grab;
+    }
+
+    .graph-viewport-wrap.is-panning {
+      cursor: grabbing;
+    }
+
+    #graph-svg {
+      width: 100%;
+      height: 100%;
+      min-height: 540px;
+      display: block;
+      user-select: none;
+    }
+
+    .graph-edge {
+      stroke-opacity: 0.42;
+      transition: stroke-opacity 140ms ease, stroke-width 140ms ease;
+    }
+
+    .graph-edge.is-dimmed {
+      stroke-opacity: 0.06;
+    }
+
+    .graph-edge.is-highlighted {
+      stroke-opacity: 0.92;
+      stroke-width: 2.2 !important;
+    }
+
+    .graph-node {
+      cursor: pointer;
+      transition: opacity 140ms ease;
+    }
+
+    .graph-node.is-dimmed {
+      opacity: 0.15;
+    }
+
+    .graph-node circle,
+    .graph-node rect {
+      transition: stroke-width 140ms ease;
+    }
+
+    .graph-node.is-selected circle,
+    .graph-node.is-selected rect {
+      stroke: #000000;
+      stroke-width: 3px;
+    }
+
+    .graph-node.is-neighbor circle,
+    .graph-node.is-neighbor rect {
+      stroke: #1F1F1F;
+      stroke-width: 2px;
+    }
+
+    .graph-node-label {
+      font-family: var(--font-body);
+      font-size: 11px;
+      font-weight: 600;
+      fill: #1F1F1F;
+      pointer-events: none;
+      text-anchor: middle;
+      paint-order: stroke;
+      stroke: #FFFFFF;
+      stroke-width: 3px;
+      stroke-linejoin: round;
+    }
+
+    .graph-node-label.is-major {
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+
+    .graph-tooltip {
+      position: absolute;
+      pointer-events: none;
+      z-index: 20;
+      background-color: var(--bg-dark);
+      color: #FFFFFF;
+      padding: 8px 12px;
+      font-size: 12px;
+      line-height: 1.45;
+      border: 1px solid #111111;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
+      display: none;
+      max-width: 260px;
+    }
+
+    .graph-stage-footer {
+      padding: 10px 18px;
+      border-top: 1px solid var(--border-hairline);
+      background-color: #FAFAFA;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* 우측 노드 상세 정보 패널 */
+    .inspector-panel {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      max-height: 700px;
+    }
+
+    .inspector-head {
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--border-hairline);
+      background-color: var(--bg-dark);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .inspector-body {
+      padding: 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      flex: 1;
+    }
+
+    .inspector-prop-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    .inspector-prop-table th,
+    .inspector-prop-table td {
+      padding: 7px 0;
+      border-bottom: 1px solid var(--border-hairline);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .inspector-prop-table th {
+      width: 38%;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .inspector-prop-table td {
+      color: var(--text-primary);
+      font-weight: 500;
+      word-break: break-word;
+    }
+
+    .neighbor-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .neighbor-btn {
+      width: 100%;
+      text-align: left;
+      padding: 9px 12px;
+      border: 1px solid var(--border-hairline);
+      background-color: #FAFAFA;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13px;
+      transition: border-color 140ms ease, background-color 140ms ease;
+    }
+
+    .neighbor-btn:hover {
+      border-color: var(--text-primary);
+      background-color: #FFFFFF;
+    }
+
+    .neighbor-rel-tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .quick-search-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 280px;
+      overflow-y: auto;
+    }
+
+    /* 토스트 알림 */
+    .toast-notice {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 200;
+      background-color: var(--bg-dark);
+      color: #FFFFFF;
+      padding: 12px 18px;
+      font-size: 13.5px;
+      font-weight: 500;
+      border: 1px solid #111111;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.2);
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+      transition: opacity 180ms var(--ease-out), transform 180ms var(--ease-out);
+    }
+
+    .toast-notice.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* 푸터 */
+    .site-footer {
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 24px 24px 48px;
+      border-top: 1px solid var(--border-strong);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* =========================================================================
+       [반응형 브레이크포인트: 태블릿 및 모바일]
+       ========================================================================= */
+    @media (max-width: 1080px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+
+      .explorer-stats-strip {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+
+      .explorer-workspace {
+        grid-template-columns: 1fr;
+      }
+
+      .inspector-panel {
+        max-height: none;
+      }
+
+      .filter-toolbar {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .header-inner {
+        padding: 0 16px;
+        gap: 12px;
+      }
+
+      .brand-sub {
+        display: none;
+      }
+
+      .main-nav {
+        gap: 14px;
+      }
+
+      .nav-en {
+        display: none;
+      }
+
+      .main-shell {
+        padding: 20px 16px 56px;
+      }
+
+      .hero-frame {
+        padding: 28px 22px;
+      }
+
+      .hero-arch-top {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+        margin-bottom: 24px;
+      }
+
+      .hero-arch-bottom {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .board-section {
+        padding: 24px 20px;
+      }
+
+      .two-col-grid,
+      .contrast-triad,
+      .keyval-grid,
+      .contact-grid,
+      .projects-grid,
+      .filter-toolbar {
+        grid-template-columns: 1fr;
+      }
+
+      .timeline-row {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+
+      .explorer-stats-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .graph-stage-card {
+        min-height: 460px;
+      }
+
+      .graph-viewport-wrap,
+      #graph-svg {
+        min-height: 400px;
+      }
+
+      .modal-backdrop {
+        padding: 10px;
+      }
+
+      .modal-head,
+      .modal-body {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- 공통 상단 헤더 -->
+  <header class="site-header" role="banner">
+    <div class="header-inner">
+      <button type="button" id="home-btn" class="brand-home-btn" aria-label="자기소개 홈으로 이동">
+        <span class="brand-wordmark" id="header-brand-name">최우진</span>
+        <span class="brand-sub" id="header-brand-sub">ARCHIVE</span>
+      </button>
+
+      <nav class="main-nav" aria-label="주 내비게이션">
+        <a href="#about" class="nav-link" data-route="about">
+          <span>자기소개</span>
+          <span class="nav-en">About</span>
+        </a>
+        <a href="#projects" class="nav-link" data-route="projects">
+          <span>프로젝트</span>
+          <span class="nav-en">Projects</span>
+        </a>
+        <a href="#explore" class="nav-link" data-route="explore">
+          <span>데이터 탐색</span>
+          <span class="nav-en">Data Explorer</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-shell" id="main-content">
+    <!-- =====================================================================
+         PAGE 01. 자기소개 (About)
+         ===================================================================== -->
+    <section id="page-about" class="page-view" aria-labelledby="about-hero-name">
+      <!-- 다크 아키텍처 히어로 -->
+      <article class="hero-frame dark-surface">
+        <div class="hero-arch-top">
+          <span class="hero-arch-kicker" id="about-kicker">PORTFOLIO &amp; DIGITAL HUMANITIES ARCHIVE</span>
+          <span class="hero-arch-right-label" id="about-top-affiliation">고려대학교 한문학과 · 산업경영공학</span>
+        </div>
+
+        <div class="hero-grid">
+          <div>
+            <div class="hero-name-row">
+              <h1 class="hero-name" id="about-hero-name">최우진</h1>
+              <span class="hero-en-name" id="about-hero-en-name">Choi Woojin</span>
+            </div>
+            <p class="hero-affiliation" id="about-hero-affiliation"></p>
+            <p class="hero-bio" id="about-hero-bio"></p>
+            <div class="hero-actions">
+              <a href="#projects" class="btn btn-on-dark-primary">프로젝트 아카이브 보기</a>
+              <a href="#explore" class="btn btn-on-dark-outline">지식그래프 탐색하기</a>
+              <a href="#about-contact" class="btn btn-on-dark-outline" id="hero-contact-jump">연락처 확인</a>
+            </div>
+          </div>
+
+          <aside class="hero-spec-panel" aria-label="프로필 요약 정보">
+            <h2 class="hero-spec-title">Profile Coordinates</h2>
+            <ul class="hero-spec-list" id="about-spec-list"></ul>
+          </aside>
+        </div>
+
+        <div class="hero-arch-bottom" id="about-kpi-strip" aria-label="아카이브 주요 지표"></div>
+      </article>
+
+      <!-- 01. 학력 & 02. 주요 경력 -->
+      <div class="two-col-grid">
+        <section class="board-section" aria-labelledby="heading-education">
+          <div class="section-header-row">
+            <div class="section-kicker-wrap">
+              <span class="section-index">01</span>
+              <h2 class="section-title" id="heading-education">학력</h2>
+            </div>
+            <span class="section-en-label">Education</span>
+          </div>
+          <div class="record-list" id="about-education-list"></div>
+        </section>
+
+        <section class="board-section" aria-labelledby="heading-experience">
+          <div class="section-header-row">
+            <div class="section-kicker-wrap">
+              <span class="section-index">02</span>
+              <h2 class="section-title" id="heading-experience">주요 경력</h2>
+            </div>
+            <span class="section-en-label">Experience</span>
+          </div>
+          <div id="about-experience-list"></div>
+        </section>
+      </div>
+
+      <!-- 03. 주요 활동 -->
+      <section class="board-section" aria-labelledby="heading-activities">
+        <div class="section-header-row">
+          <div class="section-kicker-wrap">
+            <span class="section-index">03</span>
+            <h2 class="section-title" id="heading-activities">주요 활동</h2>
+          </div>
+          <span class="section-en-label">Activities</span>
+        </div>
+        <div class="record-list" id="about-activities-list"></div>
+      </section>
+
+      <!-- 04. 핵심 역량 (명암 교차 3열 아키텍처 카드) -->
+      <section class="board-section" aria-labelledby="heading-skills">
+        <div class="section-header-row">
+          <div class="section-kicker-wrap">
+            <span class="section-index">04</span>
+            <h2 class="section-title" id="heading-skills">핵심 역량</h2>
+          </div>
+          <span class="section-en-label">Core Competencies</span>
+        </div>
+        <div class="contrast-triad" id="about-skills-grid"></div>
+      </section>
+
+      <!-- 05. 경력 및 활동 타임라인 (최신순 자동 정렬) -->
+      <section class="board-section" aria-labelledby="heading-timeline">
+        <div class="section-header-row">
+          <div class="section-kicker-wrap">
+            <span class="section-index">05</span>
+            <h2 class="section-title" id="heading-timeline">경력 및 활동 타임라인</h2>
+          </div>
+          <span class="section-en-label">Chronological Archive (최신순)</span>
+        </div>
+        <div class="timeline-list" id="about-timeline-list"></div>
+      </section>
+
+      <!-- 06. 관심 분야 및 진로 방향 & 07. 수상 및 성과 -->
+      <div class="two-col-grid">
+        <section class="board-section" aria-labelledby="heading-interests">
+          <div class="section-header-row">
+            <div class="section-kicker-wrap">
+              <span class="section-index">06</span>
+              <h2 class="section-title" id="heading-interests">관심 분야 및 진로 방향</h2>
+            </div>
+            <span class="section-en-label">Interests &amp; Direction</span>
+          </div>
+          <div class="keyval-grid" id="about-interests-grid"></div>
+        </section>
+
+        <section class="board-section" aria-labelledby="heading-awards">
+          <div class="section-header-row">
+            <div class="section-kicker-wrap">
+              <span class="section-index">07</span>
+              <h2 class="section-title" id="heading-awards">수상 및 성과</h2>
+            </div>
+            <span class="section-en-label">Awards &amp; Outcomes</span>
+          </div>
+          <div id="about-awards-list"></div>
+        </section>
+      </div>
+
+      <!-- 08. 연락 방법 및 외부 프로필 링크 -->
+      <section class="board-section" id="about-contact" aria-labelledby="heading-contact">
+        <div class="section-header-row">
+          <div class="section-kicker-wrap">
+            <span class="section-index">08</span>
+            <h2 class="section-title" id="heading-contact">연락 방법 및 외부 프로필</h2>
+          </div>
+          <span class="section-en-label">Contact &amp; Profiles</span>
+        </div>
+        <div class="contact-grid" id="about-contact-grid"></div>
+      </section>
+    </section>
+
+    <!-- =====================================================================
+         PAGE 02. 프로젝트 (Projects)
+         ===================================================================== -->
+    <section id="page-projects" class="page-view" aria-labelledby="heading-projects-page">
+      <div class="board-section" style="padding: 32px 36px; margin-bottom: 20px;">
+        <div class="section-header-row" style="margin-bottom: 14px;">
+          <div class="section-kicker-wrap">
+            <span class="section-index">ARCHIVE</span>
+            <h1 class="section-title" id="heading-projects-page" style="font-size: 26px;">프로젝트 및 연구 기록</h1>
+          </div>
+          <span class="section-en-label">Projects &amp; Works</span>
+        </div>
+        <p style="margin: 0; font-size: 14.5px; color: var(--text-secondary);">
+          지식그래프 분석, 데이터 구조화, 디지털인문학 아카이빙 프로젝트를 탐색하고 각 산출물의 구조와 성과를 확인할 수 있습니다.
+        </p>
+      </div>
+
+      <!-- 검색 / 필터 / 정렬 툴바 -->
+      <div class="filter-toolbar" role="search" aria-label="프로젝트 검색 및 필터">
+        <div class="field-group">
+          <label for="project-search" class="field-label">프로젝트 검색</label>
+          <input type="search" id="project-search" class="field-control" placeholder="제목, 역량, 역할, 키워드 검색..." />
+        </div>
+        <div class="field-group">
+          <label for="project-year-filter" class="field-label">연도</label>
+          <select id="project-year-filter" class="field-control"></select>
+        </div>
+        <div class="field-group">
+          <label for="project-status-filter" class="field-label">진행 상태</label>
+          <select id="project-status-filter" class="field-control"></select>
+        </div>
+        <div class="field-group">
+          <label for="project-sort" class="field-label">정렬</label>
+          <select id="project-sort" class="field-control">
+            <option value="newest">최신순</option>
+            <option value="oldest">과거순</option>
+          </select>
+        </div>
+        <button type="button" id="project-reset-btn" class="btn btn-outline">전체 프로젝트 보기</button>
+      </div>
+
+      <div class="projects-summary-bar">
+        <div class="category-tabs" id="project-category-tabs" role="tablist" aria-label="카테고리 필터"></div>
+        <div id="project-count-label" class="tabular-nums"></div>
+      </div>
+
+      <div class="projects-grid" id="projects-grid"></div>
+    </section>
+
+    <!-- =====================================================================
+         PAGE 03. 데이터 탐색 (Data Explorer)
+         ===================================================================== -->
+    <section id="page-explore" class="page-view" aria-labelledby="heading-explore-page">
+      <div class="explorer-intro-bar dark-surface">
+        <div>
+          <span class="hero-arch-kicker" style="display: block; margin-bottom: 6px;">NEO4J STATIC KNOWLEDGE GRAPH EXPLORER</span>
+          <h1 id="heading-explore-page" style="margin: 0; font-family: var(--font-display); font-size: 24px; font-weight: 700; color: #FFFFFF;">
+            2025–2026 고려대학교 석탑대동제 지식그래프 탐색기
+          </h1>
+          <p style="margin: 6px 0 0; font-size: 13.5px; color: var(--text-on-dark-muted);">
+            실제 Neo4j 정적 JSON 데이터를 기반으로 축제·일자·연예인·학생참여주체·조직 간의 연결 구조를 인터랙티브하게 탐색합니다.
+          </p>
+        </div>
+        <button type="button" id="explore-open-project-btn" class="btn btn-on-dark-outline">
+          관련 프로젝트 보고서 보기
+        </button>
+      </div>
+
+      <!-- JSON 기반 동적 통계 스트립 -->
+      <div class="explorer-stats-strip" id="explorer-stats-strip" aria-label="지식그래프 통계"></div>
+
+      <!-- 검색 / 필터 컨트롤 바 -->
+      <div class="explorer-controls" aria-label="그래프 필터 및 검색">
+        <div class="explorer-controls-row">
+          <div class="explorer-filter-group" style="flex: 1; min-width: 240px;">
+            <label for="graph-search-input" class="explorer-group-label">노드 검색</label>
+            <input type="search" id="graph-search-input" class="field-control" style="flex: 1; max-width: 340px;" placeholder="이름, 장르, 산업군, 소속유형, ID 검색..." />
+          </div>
+          <div class="explorer-filter-group">
+            <span class="explorer-group-label">분석 프리셋</span>
+            <button type="button" class="seg-btn is-active" data-preset="all">전체 구조</button>
+            <button type="button" class="seg-btn" data-preset="2025">2025 KUdyssey</button>
+            <button type="button" class="seg-btn" data-preset="2026">2026 Kulimax</button>
+            <button type="button" class="seg-btn" data-preset="repeat">2개년 연속 참여 주체</button>
+          </div>
+        </div>
+
+        <div class="explorer-controls-row">
+          <div class="explorer-filter-group" id="graph-node-type-filters">
+            <span class="explorer-group-label">노드 유형</span>
+          </div>
+          <div class="explorer-filter-group" id="graph-rel-type-filters">
+            <span class="explorer-group-label">관계 유형</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 그래프 캔버스 + 상세 정보 패널 -->
+      <div class="explorer-workspace">
+        <div class="graph-stage-card">
+          <div class="graph-stage-topbar">
+            <div class="graph-legend" aria-label="그래프 범례">
+              <span class="legend-item"><span class="swatch-sq" style="background: var(--node-festival);"></span>축제</span>
+              <span class="legend-item"><span class="swatch-sq" style="background: var(--node-day);"></span>일자</span>
+              <span class="legend-item"><span class="swatch-sq" style="background: var(--node-artist);"></span>연예인</span>
+              <span class="legend-item"><span class="swatch-sq" style="background: var(--node-student);"></span>학생참여주체</span>
+              <span class="legend-item"><span class="swatch-sq" style="background: var(--node-org);"></span>조직</span>
+              <span class="legend-item"><span class="legend-line" style="background: var(--edge-has-day);"></span>HAS_DAY</span>
+              <span class="legend-item"><span class="legend-line" style="background: var(--edge-performed);"></span>PERFORMED_IN</span>
+              <span class="legend-item"><span class="legend-line" style="background: var(--edge-booth);"></span>OPERATED_BOOTH_IN</span>
+            </div>
+
+            <div class="graph-toolbar-btns">
+              <button type="button" id="graph-toggle-labels-btn" class="icon-tool-btn" aria-pressed="false">전체 라벨</button>
+              <button type="button" id="graph-zoom-in-btn" class="icon-tool-btn" aria-label="그래프 확대">확대 +</button>
+              <button type="button" id="graph-zoom-out-btn" class="icon-tool-btn" aria-label="그래프 축소">축소 -</button>
+              <button type="button" id="graph-fit-btn" class="icon-tool-btn">화면 맞춤</button>
+              <button type="button" id="graph-reset-btn" class="icon-tool-btn">전체 초기화</button>
+            </div>
+          </div>
+
+          <div class="graph-viewport-wrap" id="graph-viewport-wrap">
+            <svg id="graph-svg" role="img" aria-label="2025-2026 석탑대동제 지식그래프 네트워크">
+              <g id="graph-viewport">
+                <g id="graph-edges-layer"></g>
+                <g id="graph-nodes-layer"></g>
+              </g>
+            </svg>
+            <div id="graph-tooltip" class="graph-tooltip" role="status"></div>
+          </div>
+
+          <div class="graph-stage-footer">
+            <span id="graph-status-text" class="tabular-nums">표시 중: 150개 노드 · 242개 관계</span>
+            <span>드래그하여 화면 또는 노드 이동 · 마우스 휠로 확대/축소 · 노드 클릭 시 연결 관계 강조</span>
+          </div>
+        </div>
+
+        <aside class="inspector-panel" aria-labelledby="inspector-title">
+          <div class="inspector-head">
+            <div>
+              <span style="font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-on-dark-muted); display: block;">Node Inspector</span>
+              <h2 id="inspector-title" style="margin: 2px 0 0; font-size: 16px; font-weight: 700;">노드 상세 정보</h2>
+            </div>
+            <button type="button" id="inspector-clear-btn" class="btn btn-on-dark-outline" style="min-height: 32px; padding: 4px 10px; font-size: 12px; display: none;">
+              선택 해제
+            </button>
+          </div>
+          <div class="inspector-body" id="inspector-body"></div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <!-- 프로젝트 상세 정보 모달 -->
+  <div id="project-modal-backdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-project-title">
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <div>
+          <div id="modal-project-meta" style="font-size: 12.5px; color: var(--text-on-dark-muted); margin-bottom: 6px;"></div>
+          <h2 id="modal-project-title" style="margin: 0; font-family: var(--font-display); font-size: 22px; font-weight: 700; line-height: 1.3;"></h2>
+          <p id="modal-project-subtitle" style="margin: 6px 0 0; font-size: 13.5px; color: var(--text-on-dark-muted);"></p>
+        </div>
+        <button type="button" id="modal-close-btn" class="modal-close-btn" aria-label="프로젝트 상세 창 닫기">✕</button>
+      </div>
+      <div class="modal-body" id="modal-project-body"></div>
+    </div>
+  </div>
+
+  <!-- 토스트 피드백 -->
+  <div id="toast-notice" class="toast-notice" role="status" aria-live="polite"></div>
+
+  <footer class="site-footer">
+    <span id="footer-copyright">© 2026 최우진 (Choi Woojin) · Personal Portfolio &amp; Knowledge Graph Archive</span>
+    <span>Static Single-File Architecture · Ready for GitHub Pages</span>
+  </footer>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* =======================================================================
+         [데이터 영역] PORTFOLIO_DATA
+         아래 데이터 객체만 수정하면 자기소개, 경력, 활동, 프로젝트, 연락처,
+         그래프 데이터가 모든 페이지에 자동으로 반영됩니다.
+         ※ 공개 저장소(GitHub Pages)에 배포되므로 비공개 연락처, 학번 등
+            민감한 개인정보는 절대 입력하지 마세요.
+         ======================================================================= */
+      const PORTFOLIO_DATA = {
+        /* ---------------------------------------------------------------------
+           1. 기본 프로필 (profile)
+           --------------------------------------------------------------------- */
+        profile: {
+          name: "최우진",
+          englishName: "Choi Woojin",
+          kicker: "PORTFOLIO & DIGITAL HUMANITIES ARCHIVE",
+          affiliation: "고려대학교 한문학과 · 산업경영공학 복수전공",
+          shortAffiliation: "고려대학교 한문학과",
+          admissionYear: "2025",
+          headline: "인문학적 문해력과 공학적 데이터 모델링을 연결해 디지털 비즈니스의 구조를 설계합니다.",
+          bio: "고려대학교 한문학과에 재학하며 산업경영공학을 복수전공하고 있습니다. 텍스트와 맥락을 해석하는 인문학적 기반 위에 Neo4j 지식그래프, 데이터 구조화, 생성형 AI 활용 역량을 결합하여 복잡한 현상을 관계 중심의 데이터로 재구성하고 디지털 사업 영역의 인사이트를 도출하는 데 관심을 두고 있습니다.",
+          specs: [
+            { label: "소속", value: "고려대학교 한문학과" },
+            { label: "복수전공", value: "산업경영공학 (2025년 입학)" },
+            { label: "관심 분야", value: "디지털 사업 · 지식그래프 분석" },
+            { label: "선호 진로 방향", value: "창업 및 비즈니스 운영 (사장님)" },
+            { label: "희망 근무지역", value: "서울 / 수도권" }
+          ],
+          interests: [
+            { label: "관심 직업분야", value: "디지털 사업" },
+            { label: "선호 직업형태", value: "창업 / 비즈니스 총괄(사장님)" },
+            { label: "희망 근무지역", value: "서울 / 수도권" },
+            { label: "주 활용 AI 도구", value: "ChatGPT · Gemini" },
+            { label: "활동 플랫폼", value: "인스타그램 · 디지털인문학 위키" },
+            { label: "관심 동아리 분과 · 성향", value: "축구 · ENFJ" }
+          ]
+        },
+
+        /* ---------------------------------------------------------------------
+           2. 학력 (education)
+           --------------------------------------------------------------------- */
+        education: [
+          {
+            id: "EDU001",
+            school: "고려대학교 (Korea University)",
+            major: "한문학과 (주전공)",
+            doubleMajor: "산업경영공학 (복수전공)",
+            period: "2025.03 ~ 현재",
+            sortDate: "2025-03",
+            status: "재학 중",
+            description: "고전 텍스트 해석과 인문학적 사고를 기반으로 산업경영공학의 시스템 설계·데이터 분석 방법론을 함께 수학하고 있습니다."
+          }
+        ],
+
+        /* ---------------------------------------------------------------------
+           3. 경력 (experiences)
+           ※ 확인된 외부 직장/인턴 경력이 아직 없어 비워 두었습니다.
+              새로운 경력이 생기면 아래 주석 형식에 맞춰 객체를 추가하세요.
+           --------------------------------------------------------------------- */
+        experiences: [
+          /* 예시:
+          {
+            id: "EXP001",
+            role: "데이터 분석 인턴",
+            organization: "기관/기업명",
+            period: "2027.01 ~ 2027.02",
+            sortDate: "2027-02",
+            type: "인턴십",
+            summary: "업무 요약",
+            highlights: ["주요 성과"]
+          }
+          */
+        ],
+
+        /* ---------------------------------------------------------------------
+           4. 주요 활동 (activities)
+           --------------------------------------------------------------------- */
+        activities: [
+          {
+            id: "ACT001",
+            title: "「디지털인문학응용」 D팀 지식그래프 연구 프로젝트",
+            organization: "고려대학교 디지털인문학응용 교과목",
+            role: "팀원 (LLM 프롬프트 입력 및 결과 추출 · 데이터 구축)",
+            period: "2026.10 ~ 2026.12",
+            sortDate: "2026-12",
+            category: "학술 팀 프로젝트",
+            description: "2025·2026년 고려대학교 석탑대동제의 연예인 섭외, 학생 공연, 조직 및 학생단체 부스 운영 현황을 150개 노드와 242개 관계의 Neo4j 지식그래프로 구축하고 Cypher 쿼리로 비교 분석했습니다.",
+            linkedProjectId: "PRJ001"
+          },
+          {
+            id: "ACT002",
+            title: "디지털인문학 위키 개인 프로필 및 학업 아카이브 구축",
+            organization: "디지털인문학응용 실습 위키 (dh.aks.ac.kr/~kimseoyun)",
+            role: "작성자 · 아카이브 운영",
+            period: "2025 ~ 2026",
+            sortDate: "2026-09",
+            category: "아카이브 활동",
+            description: "미디어위키 문법을 활용하여 기본 학적 정보, 진로 방향, 관심사 등 개인 데이터를 구조화한 웹 문서를 작성·관리했습니다.",
+            linkedProjectId: "PRJ002"
+          }
+        ],
+
+        /* ---------------------------------------------------------------------
+           5. 보유 역량 (skills) - 레퍼런스 스타일의 3열 카드로 렌더링됩니다.
+           --------------------------------------------------------------------- */
+        skills: [
+          {
+            id: "SKL001",
+            index: "01",
+            title: "지식그래프 & 데이터 모델링",
+            theme: "dark",
+            description: "복합적인 행사·조직 참여 데이터를 단순 표가 아닌 노드(Node)와 관계(Relationship) 기반의 그래프 스키마로 설계합니다.",
+            items: [
+              "Neo4j 그래프 데이터베이스 구축",
+              "Cypher 다단계 경로 탐색 쿼리 작성",
+              "연도별 참여 구조 비교 및 변화율 산출"
+            ]
+          },
+          {
+            id: "SKL002",
+            index: "02",
+            title: "생성형 AI 활용 & 결과 정제",
+            theme: "light",
+            description: "ChatGPT와 Gemini를 데이터 모델링, 프롬프트 기반 정보 추출, 쿼리 검증 및 산출물 교차 확인에 실무적으로 활용합니다.",
+            items: [
+              "LLM 프롬프트 설계 및 구조화 데이터 추출",
+              "AI 산출물 교차 검증 및 오류 수정",
+              "문서 아카이빙 및 협업 워크플로우"
+            ]
+          },
+          {
+            id: "SKL003",
+            index: "03",
+            title: "인문·공학 융합 및 디지털 사업 기획",
+            theme: "light",
+            description: "한문학의 맥락 해석 역량과 산업경영공학의 정량·시스템 사고를 결합해 데이터 기반 비즈니스 인사이트를 도출합니다.",
+            items: [
+              "한문학 + 산업경영공학 학제간 시각",
+              "디지털 사업 및 플랫폼 운영 구조 분석",
+              "정적 웹 기반 포트폴리오·아카이브 설계"
+            ]
+          }
+        ],
+
+        /* ---------------------------------------------------------------------
+           6. 프로젝트 (projects)
+           ※ 이미지가 없는 프로젝트는 타이포그래피 중심 카드로 렌더링됩니다.
+           --------------------------------------------------------------------- */
+        projects: [
+          {
+            id: "PRJ001",
+            title: "2025–2026 고려대학교 석탑대동제 지식그래프 분석",
+            subtitle: "Knowledge Graph Analysis of Korea University Seoktap Daedongje",
+            category: "지식그래프 · 데이터 분석",
+            period: "2026.10 ~ 2026.12",
+            sortDate: "2026-12",
+            year: 2026,
+            status: "완료",
+            summary: "2025년(KUdyssey)과 2026년(Kulimax) 고려대학교 석탑대동제의 연예인 섭외, 학생 공연, 외부 조직 및 학생단체 부스 운영 데이터를 Neo4j 지식그래프로 구축하고 Cypher 쿼리를 통해 연도별 축제 운영 구조 변화를 분석한 팀 프로젝트입니다.",
+            role: "D팀 팀원 · LLM 프롬프트 입력 및 결과 추출, 데이터 모델·분석 협업",
+            outcomes: [
+              "총 150개 노드(축제 2, 일자 6, 연예인 31, 학생참여주체 84, 조직 27)와 242개 관계 데이터 구축",
+              "2026년 부스 운영 내 학생참여주체 비중 60.0% → 75.6%(+15.6%p) 상승 및 3일 차 운영 관계 57.1% 감소(28건→12건) 규명",
+              "2개년 연속 공연 학생단체 7개 및 연속 부스 운영 학생단체 17개 식별"
+            ],
+            skills: ["Neo4j", "Cypher", "Knowledge Graph", "ChatGPT", "Gemini", "Google Docs"],
+            hasGraphExplorer: true,
+            links: [
+              { label: "지식그래프 탐색기로 이동", route: "#explore" }
+            ],
+            details: {
+              course: "디지털인문학응용 (고려대학교)",
+              team: "D팀 (구효정·언어학과, 최우진·한문학과, 정민주·불어불문학과, 심성민·노어노문학과)",
+              targets: [
+                { year: "2025", name: "KUdyssey", dates: "2025.05.20. ~ 05.22. (3일간)" },
+                { year: "2026", name: "Kulimax", dates: "2026.05.19. ~ 05.21. (3일간)" }
+              ],
+              graphModel: [
+                "(축제)-[:HAS_DAY]->(일자)",
+                "(연예인 또는 학생참여주체)-[:PERFORMED_IN]->(일자)",
+                "(조직 또는 학생참여주체)-[:OPERATED_BOOTH_IN]->(일자)"
+              ],
+              researchQuestions: [
+                { q: "Q1", text: "2025·2026년 석탑대동제 무대 공연에는 어떤 종류의 연예인들이 섭외되었는가?" },
+                { q: "Q2", text: "2025·2026년 석탑대동제 무대 공연에는 어떤 종류의 학생 공연 주체들이 참여했는가?" },
+                { q: "Q3", text: "2025·2026년 석탑대동제 부스에는 어떤 조직이 참여하였는가?" },
+                { q: "Q4", text: "2025·2026년 석탑대동제 부스에는 어떤 학생단체가 참여하여 어떤 활동을 운영했는가?" }
+              ],
+              boothComparison: [
+                { metric: "전체 참여 주체", y2025: "40개", y2026: "45개", diff: "+5개" },
+                { metric: "학생참여주체", y2025: "24개", y2026: "34개", diff: "+10개" },
+                { metric: "외부 조직", y2025: "16개", y2026: "11개", diff: "-5개" },
+                { metric: "학생참여주체 비중", y2025: "60.0%", y2026: "75.6%", diff: "+15.6%p" }
+              ],
+              dayDistribution: [
+                { day: "1일 차", y2025: "25건", y2026: "29건" },
+                { day: "2일 차", y2025: "31건", y2026: "28건" },
+                { day: "3일 차", y2025: "28건", y2026: "12건" },
+                { day: "합계", y2025: "84건", y2026: "69건" }
+              ],
+              durationDistribution: [
+                { duration: "1일만 운영", y2025: "12개", y2026: "26개" },
+                { duration: "2일 운영", y2025: "12개", y2026: "14개" },
+                { duration: "3일 모두 운영", y2025: "16개", y2026: "5개" },
+                { duration: "합계", y2025: "40개", y2026: "45개" }
+              ],
+              repeatPerformers: ["크림슨", "TERRA", "와일드아이즈", "KUDT", "라온제나", "1905", "오칼(0Kcal)"],
+              repeatBooths: [
+                "DSM", "KUSEP", "KUSPA", "고려대학교 장애인권위원회", "고려대학교고양이쉼터",
+                "네비게이토", "무적카메라", "사학과", "아이디어마켓", "정경대학 호토그래퍼",
+                "축구부 프런트 KUFF", "캘리쿠", "커리손으로먹기연구회", "크림슨스토어",
+                "퍼블릭스", "평화나비", "학생홍보대사 여울"
+              ],
+              cypherQueries: [
+                {
+                  title: "7.1 연도별 부스 운영 주체 수 비교",
+                  code: "MATCH (f:축제)-[:HAS_DAY]->(d:일자)\nMATCH (n)-[:OPERATED_BOOTH_IN]->(d)\nWHERE f.year IN [2025, 2026]\n  AND (n:조직 OR n:학생참여주체)\nWITH f.year AS 연도, collect(DISTINCT n) AS 참여주체\nRETURN\n    연도,\n    size([n IN 참여주체 WHERE n:조직]) AS 외부조직,\n    size([n IN 참여주체 WHERE n:학생참여주체]) AS 학생참여주체,\n    size(참여주체) AS 합계\nORDER BY 연도;"
+                },
+                {
+                  title: "7.2 두 연도 모두 부스를 운영한 학생참여주체",
+                  code: "MATCH (s:학생참여주체)-[:OPERATED_BOOTH_IN]->(d:일자)\nMATCH (f:축제)-[:HAS_DAY]->(d)\nWHERE f.year IN [2025, 2026]\nWITH s, collect(DISTINCT f.year) AS 참여연도\nWHERE 2025 IN 참여연도\n  AND 2026 IN 참여연도\nRETURN\n    s.name AS 학생참여주체,\n    참여연도\nORDER BY 학생참여주체;"
+                },
+                {
+                  title: "7.3 연도별 일차별 부스 운영 관계 수",
+                  code: "MATCH (f:축제)-[:HAS_DAY]->(d:일자)\nMATCH (n)-[r:OPERATED_BOOTH_IN]->(d)\nWHERE f.year IN [2025, 2026]\n  AND (n:조직 OR n:학생참여주체)\nRETURN\n    f.year AS 연도,\n    d.name AS 운영일자,\n    count(r) AS 운영관계수\nORDER BY 연도, 운영일자;"
+                },
+                {
+                  title: "7.4 운영 기간별 참여 주체 수 비교",
+                  code: "MATCH (f:축제)-[:HAS_DAY]->(d:일자)\nMATCH (n)-[:OPERATED_BOOTH_IN]->(d)\nWHERE f.year IN [2025, 2026]\n  AND (n:조직 OR n:학생참여주체)\nWITH f.year AS 연도, n, count(DISTINCT d) AS 운영일수\nRETURN\n    연도,\n    운영일수,\n    count(n) AS 운영주체수\nORDER BY 연도, 운영일수;"
+                },
+                {
+                  title: "7.5 부스 운영 관계 그래프 시각화",
+                  code: "MATCH path =\n    (n)-[:OPERATED_BOOTH_IN]->(d:일자)\n    <-[:HAS_DAY]-(f:축제)\nWHERE f.year IN [2025, 2026]\n  AND (n:조직 OR n:학생참여주체)\nRETURN path;"
+                }
+              ],
+              limitations: "부스 운영 관계 수는 특정 주체가 특정 일자에 부스를 운영했다는 관계 건수이며 실제 물리적 부스 개수나 방문객 수를 의미하지 않습니다. 또한 학생참여주체 비중 증가 및 외부 조직 감소의 정책적 원인은 본 데이터만으로 단정하지 않고 구조적 변화 중심으로 해석하였습니다."
+            }
+          },
+          {
+            id: "PRJ002",
+            title: "디지털인문학 개인 위키 및 포트폴리오 아카이브 구축",
+            subtitle: "Personal Digital Archive on MediaWiki & Static Web",
+            category: "디지털 아카이브",
+            period: "2025 ~ 2026",
+            sortDate: "2026-11",
+            year: 2026,
+            status: "진행 중",
+            summary: "디지털인문학 실습 위키(MediaWiki)에 기록한 개인 프로필·관심사·진로 데이터를 바탕으로, 학업 활동과 프로젝트 산출물을 지속적으로 축적하고 LinkedIn과 연계할 수 있는 단일 정적 웹 아카이브로 발전시킨 작업입니다.",
+            role: "기획 · 데이터 구조화 · 콘텐츠 작성",
+            outcomes: [
+              "위키 기반 개인 기본정보·진로·관심사 테이블 구조화",
+              "프로젝트 메타데이터와 Neo4j 정적 그래프를 통합한 단일 HTML 아카이브 설계"
+            ],
+            skills: ["MediaWiki", "데이터 구조화", "HTML/CSS/JS", "GitHub Pages"],
+            hasGraphExplorer: false,
+            links: [
+              {
+                label: "기존 디지털인문학 위키 페이지",
+                url: "https://dh.aks.ac.kr/~kimseoyun/wiki/index.php/%EC%82%AC%EC%9A%A9%EC%9E%90:%EC%B5%9C%EC%9A%B0%EC%A7%84"
+              }
+            ],
+            details: {
+              overview: "기존 MediaWiki 사용자 문서(사용자:최우진)에 수록된 실제 학적 정보(2025년 입학, 한문학 주전공, 산업경영공학 복수전공)와 진로 방향(디지털 사업, 서울/수도권)을 원천 데이터로 삼아 외부 검증 가능한 아카이브를 구축하였습니다."
+            }
+          }
+        ],
+
+        /* ---------------------------------------------------------------------
+           7. 수상 및 성과 (awards)
+           ※ 확인되지 않은 외부 수상 이력은 임의로 생성하지 않습니다.
+              수상 내역이 추가되면 아래 배열에 객체를 추가하세요.
+           --------------------------------------------------------------------- */
+        awards: [
+          /* 예시:
+          {
+            id: "AWD001",
+            title: "수상명",
+            issuer: "수여 기관",
+            date: "2026.12",
+            sortDate: "2026-12",
+            description: "수상 내용 요약"
+          }
+          */
+        ],
+        verifiedOutcomesNote: [
+          "2025·2026 석탑대동제 지식그래프 150개 노드 · 242개 관계 데이터베이스 구축 및 Cypher 분석 완료",
+          "2026년 축제 부스 학생참여주체 비중 +15.6%p 증가 및 운영 일수 단축 구조 규명"
+        ],
+
+        /* ---------------------------------------------------------------------
+           8. 연락처 및 외부 링크 (contacts)
+           ※ URL이 빈 문자열("")이면 안전하게 '미등록' 안내로 표시됩니다.
+              실제 프로필 주소를 확인한 뒤 아래 값을 채워 주세요.
+           --------------------------------------------------------------------- */
+        contacts: {
+          email: "burkwheat@gmail.com",
+          linkedinUrl: "", // 예: "https://www.linkedin.com/in/your-handle"
+          githubUrl: "",   // 예: "https://github.com/your-username"
+          instagramUrl: "", // 위키에 '인스타그램' 활동 사실만 기재되어 있어 URL은 비워 둠
+          instagramNote: "인스타그램 활동 (프로필 URL 미등록)",
+          wikiUrl: "https://dh.aks.ac.kr/~kimseoyun/wiki/index.php/%EC%82%AC%EC%9A%A9%EC%9E%90:%EC%B5%9C%EC%9A%B0%EC%A7%84"
+        },
+
+        /* ---------------------------------------------------------------------
+           9. Neo4j 지식그래프 원본 데이터 (graphData)
+           ※ 첨부된 neo4j_query_table_data_2026-11-9_a3df160f.json의
+              150개 노드와 242개 관계를 원본 구조 그대로 보존하였습니다.
+           --------------------------------------------------------------------- */
+        graphData: {
+          sourceProjectId: "PRJ001",
+          raw: {"nodes":[{"id":"0","labels":["일자"],"properties":{"name":"2025 day1","id":"DAY001","class":"일자"}},{"id":"1","labels":["일자"],"properties":{"name":"2025 day2","id":"DAY002","class":"일자"}},{"id":"2","labels":["일자"],"properties":{"name":"2025 day3","id":"DAY003","class":"일자"}},{"id":"3","labels":["일자"],"properties":{"name":"2026 day1","id":"DAY004","class":"일자"}},{"id":"4","labels":["일자"],"properties":{"name":"2026 day2","id":"DAY005","class":"일자"}},{"id":"5","labels":["일자"],"properties":{"name":"2026 day3","id":"DAY006","class":"일자"}},{"id":"6","labels":["축제"],"properties":{"year":2025,"name":"KUdyssey","id":"FEST2025","class":"축제"}},{"id":"7","labels":["축제"],"properties":{"year":2026,"name":"Kulimax","id":"FEST2026","class":"축제"}},{"id":"8","labels":["연예인"],"properties":{"name":"로시","genre":"여성 솔로","id":"ART001","class":"연예인"}},{"id":"9","labels":["연예인"],"properties":{"name":"이츠","genre":"여성 솔로","id":"ART002","class":"연예인"}},{"id":"10","labels":["연예인"],"properties":{"name":"하현상","genre":"남성 솔로","id":"ART003","class":"연예인"}},{"id":"11","labels":["연예인"],"properties":{"name":"윤하","genre":"여성 솔로","id":"ART004","class":"연예인"}},{"id":"12","labels":["연예인"],"properties":{"name":"체리필터","genre":"록 밴드","id":"ART005","class":"연예인"}},{"id":"13","labels":["연예인"],"properties":{"name":"리센느","genre":"걸그룹","id":"ART006","class":"연예인"}},{"id":"14","labels":["연예인"],"properties":{"name":"IFEYE","genre":"걸그룹","id":"ART007","class":"연예인"}},{"id":"15","labels":["연예인"],"properties":{"name":"비투비","genre":"보이그룹","id":"ART008","class":"연예인"}},{"id":"16","labels":["연예인"],"properties":{"name":"권진아","genre":"여성 솔로","id":"ART009","class":"연예인"}},{"id":"17","labels":["연예인"],"properties":{"name":"투모로우바이투게더","genre":"보이그룹","id":"ART010","class":"연예인"}},{"id":"18","labels":["연예인"],"properties":{"name":"빈지노","genre":"힙합","id":"ART011","class":"연예인"}},{"id":"19","labels":["연예인"],"properties":{"name":"유니스","genre":"걸그룹","id":"ART012","class":"연예인"}},{"id":"20","labels":["연예인"],"properties":{"name":"우디","genre":"남성 솔로","id":"ART013","class":"연예인"}},{"id":"21","labels":["연예인"],"properties":{"name":"아일릿","genre":"걸그룹","id":"ART014","class":"연예인"}},{"id":"22","labels":["연예인"],"properties":{"name":"MEOVV","genre":"걸그룹","id":"ART015","class":"연예인"}},{"id":"23","labels":["연예인"],"properties":{"name":"IVE","genre":"걸그룹","id":"ART016","class":"연예인"}},{"id":"24","labels":["연예인"],"properties":{"name":"대성","genre":"남성 솔로","id":"ART017","class":"연예인"}},{"id":"25","labels":["연예인"],"properties":{"name":"인어미닛","genre":"보이그룹","id":"ART018","class":"연예인"}},{"id":"26","labels":["연예인"],"properties":{"name":"마이티마우스","genre":"힙합","id":"ART019","class":"연예인"}},{"id":"27","labels":["연예인"],"properties":{"name":"코르티스","genre":"보이그룹","id":"ART020","class":"연예인"}},{"id":"28","labels":["연예인"],"properties":{"name":"르세라핌","genre":"걸그룹","id":"ART021","class":"연예인"}},{"id":"29","labels":["연예인"],"properties":{"name":"세이마이네임","genre":"걸그룹","id":"ART022","class":"연예인"}},{"id":"30","labels":["연예인"],"properties":{"name":"이지카이트","genre":"여성 솔로","id":"ART023","class":"연예인"}},{"id":"31","labels":["연예인"],"properties":{"name":"한로로","genre":"여성 솔로","id":"ART024","class":"연예인"}},{"id":"32","labels":["연예인"],"properties":{"name":"프로미스나인","genre":"걸그룹","id":"ART025","class":"연예인"}},{"id":"33","labels":["연예인"],"properties":{"name":"무모한사람들","genre":"록 밴드","id":"ART026","class":"연예인"}},{"id":"34","labels":["연예인"],"properties":{"name":"보이넥스트도어","genre":"보이그룹","id":"ART027","class":"연예인"}},{"id":"35","labels":["연예인"],"properties":{"name":"키키","genre":"걸그룹","id":"ART028","class":"연예인"}},{"id":"36","labels":["연예인"],"properties":{"name":"나상현씨밴드","genre":"록 밴드","id":"ART029","class":"연예인"}},{"id":"37","labels":["연예인"],"properties":{"name":"오드유스","genre":"걸그룹","id":"ART030","class":"연예인"}},{"id":"38","labels":["연예인"],"properties":{"name":"트랜스픽션","genre":"록 밴드","id":"ART031","class":"연예인"}},{"id":"39","labels":["학생참여주체"],"properties":{"orgType":"개별참여단체","participationType":"공연","name":"김원지","id":"STU001","class":"학생참여주체"}},{"id":"40","labels":["학생참여주체"],"properties":{"orgType":"학부/학과소속단체","participationType":"공연","name":"구름다리확장공사","id":"STU002","class":"학생참여주체"}},{"id":"41","labels":["학생참여주체"],"properties":{"orgType":"중앙동아리","participationType":"공연","name":"크림슨","id":"STU003","class":"학생참여주체"}},{"id":"42","labels":["학생참여주체"],"properties":{"orgType":"중앙동아리","participationType":"공연","name":"TERRA","id":"STU004","class":"학생참여주체"}},{"id":"43","labels":["학생참여주체"],"properties":{"orgType":"학부/학과소속단체","participationType":"공연","name":"여섯줄소리하나","id":"STU005","class":"학생참여주체"}},{"id":"44","labels":["학생참여주체"],"properties":{"orgType":"학부/학과소속단체","participationType":"공연","name":"라온제나","id":"STU006","class":"학생참여주체"}},{"id":"45","labels":["학생참여주체"],"properties":{"orgType":"개별참여단체","participationType":"공연","name":"매달리까","id":"STU007","class":"학생참여주체"}},{"id":"46","labels":["학생참여주체"],"properties":{"orgType":"개별참여단체","participationType":"공연","name":"린킨 박","id":"STU008","class":"학생참여주체"}},{"id":"47","labels":["학생참여주체"],"properties":{"orgType":"중앙동아리","participationType":"공연","name":"재스","id":"STU009","class":"학생참여주체"}},{"id":"48","labels":["학생참여주체"],"properties":{"orgType":"개별참여단체","participationType":"공연","name":"폭삭늙었수다","id":"STU010","class":"학생참여주체"}},{"id":"49","labels":["학생참여주체"],"properties":{"orgType":"개별참여단체","participationType":"공연","name":"접지상태","id":"STU011","class":"학생참여주체"}},{"id":"50","labels":["학생참여주체"],"properties":{"orgType":"학부/학과소속단체","participationType":"공연","name":"인투더쏭","id":"STU012","class":"학생참여주체"}},{"id":"51","labels":["학생참여주체"],"properties":{"orgType":"애기능","participationType":"공연","name":"1905","id":"STU013","class":"학생참여주체"}},{"id":"52","labels":["학생참여주체"],"properties":{"orgType":"개별참여단체","participationType":"공연","name":"안재홍","id":"STU014","class":"학생참여주체"}},{"id":"53","labels":["학생참여주체"],"properties":{"orgType":"개별참여단체","participationType":"공연","name":"생태계교란종","id":"STU015","class":"학생참여주체"}},{"id":"54","labels":["학생참여주체"],"properties":{"orgType":"애기능","participationType":"공연","name":"오칼(0Kcal)","id":"STU016","class":"학생참여주체"}},{"id":"55","labels":["학생참여주체"],"properties":{"orgType":"개별참여단체","participationType":"공연","name":"삼배일보","id":"STU017","class":"학생참여주체"}},{"id":"56","labels":["학생참여주체"],"properties":{"orgType":"중앙동아리","participationType":"공연","name":"와일드아이즈","id":"STU018","class":"학생참여주체"}},{"id":"57","labels":["학생참여주체"],"properties":{"orgType":"개별참여단체","participationType":"공연","name":"하모니즈","id":"STU019","class":"학생참여주체"}},{"id":"58","labels":["학생참여주체"],"properties":{"orgType":"개별참여단체","participationType":"공연","name":"이거하려고졸업미뤘다","id":"STU020","class":"학생참여주체"}},{"id":"59","labels":["학생참여주체"],"properties":{"orgType":"학부/학과소속단체","participationType":"공연","name":"소리하나","id":"STU021","class":"학생참여주체"}},{"id":"60","labels":["학생참여주체"],"properties":{"orgType":"개별참여단체","participationType":"공연","name":"그린파크","id":"STU022","class":"학생참여주체"}},{"id":"61","labels":["학생참여주체"],"properties":{"orgType":"애기능","participationType":"공연","name":"TRUSS","id":"STU023","class":"학생참여주체"}},{"id":"62","labels":["학생참여주체"],"properties":{"orgType":"개별참여단체","participationType":"공연","name":"음악적어리석음으로부터의탈출","id":"STU024","class":"학생참여주체"}},{"id":"63","labels":["학생참여주체"],"properties":{"orgType":"중앙동아리","participationType":"공연","name":"KUDT","id":"STU025","class":"학생참여주체"}},{"id":"64","labels":["학생참여주체"],"properties":{"orgType":"개별참여단체","participationType":"공연","name":"무모한사람들","id":"STU026","class":"학생참여주체"}},{"id":"65","labels":["학생참여주체"],"properties":{"orgType":"중앙동아리","participationType":"공연","name":"LoGS","id":"STU027","class":"학생참여주체"}},{"id":"66","labels":["학생참여주체"],"properties":{"orgType":"개별참여단체","participationType":"공연","name":"승원이한테 팀명정해달라했는데 안정해줌","id":"STU028","class":"학생참여주체"}},{"id":"67","labels":["학생참여주체"],"properties":{"orgType":"개별참여단체","participationType":"공연","name":"웅달쌤","id":"STU029","class":"학생참여주체"}},{"id":"68","labels":["학생참여주체"],"properties":{"orgType":"개별참여단체","participationType":"공연","name":"MOST(모스트)","id":"STU030","class":"학생참여주체"}},{"id":"69","labels":["학생참여주체"],"properties":{"orgType":"개별참여단체","participationType":"공연","name":"박회원밴드","id":"STU031","class":"학생참여주체"}},{"id":"70","labels":["학생참여주체"],"properties":{"orgType":"개별참여단체","participationType":"공연","name":"박정하","id":"STU032","class":"학생참여주체"}},{"id":"71","labels":["학생참여주체"],"properties":{"orgType":"개별참여단체","participationType":"공연","name":"도토리야","id":"STU033","class":"학생참여주체"}},{"id":"72","labels":["학생참여주체"],"properties":{"orgType":"개별참여단체","participationType":"공연","name":"JB","id":"STU034","class":"학생참여주체"}},{"id":"73","labels":["학생참여주체"],"properties":{"orgType":"학부/학과소속단체","participationType":"공연","name":"퀀텀점프(여섯줄 소리하나)","id":"STU035","class":"학생참여주체"}},{"id":"74","labels":["학생참여주체"],"properties":{"orgType":"개별참여단체","participationType":"공연","name":"교직0교시반대운동","id":"STU036","class":"학생참여주체"}},{"id":"75","labels":["학생참여주체"],"properties":{"orgType":"개별참여단체","participationType":"공연","name":"김하영","id":"STU037","class":"학생참여주체"}},{"id":"76","labels":["학생참여주체"],"properties":{"orgType":"개별참여단체","participationType":"공연","name":"최예준할아버지인생최후의끌어치기","id":"STU038","class":"학생참여주체"}},{"id":"77","labels":["학생참여주체"],"properties":{"orgType":"개별참여단체","participationType":"공연","name":"한시오분(01:05)","id":"STU039","class":"학생참여주체"}},{"id":"78","labels":["학생참여주체"],"properties":{"orgType":"개별참여단체","participationType":"공연","name":"감성과파워풀소울풀심쿵로맨틱두바이붐동비빔버터떡이승우밴드","id":"STU040","class":"학생참여주체"}},{"id":"79","labels":["학생참여주체"],"properties":{"orgType":"개별참여단체","participationType":"공연","name":"비(비)급밴드","id":"STU041","class":"학생참여주체"}},{"id":"80","labels":["학생참여주체"],"properties":{"orgType":"개별참여단체","participationType":"공연","name":"PMS(Perfectly Mad Scientists)","id":"STU042","class":"학생참여주체"}},{"id":"81","labels":["학생참여주체"],"properties":{"orgType":"중앙동아리","participationType":"공연","name":"구도회","id":"STU043","class":"학생참여주체"}},{"id":"82","labels":["학생참여주체"],"properties":{"orgType":"중앙동아리","participationType":"비공연","name":"고려대학교고양이쉼터","id":"STU044","class":"학생참여주체"}},{"id":"83","labels":["학생참여주체"],"properties":{"orgType":"교내소속단체","participationType":"비공연","name":"농구부 프런트 어흥","id":"STU045","class":"학생참여주체"}},{"id":"84","labels":["학생참여주체"],"properties":{"orgType":"교내소속단체","participationType":"비공연","name":"학생홍보대사 여울","id":"STU046","class":"학생참여주체"}},{"id":"85","labels":["학생참여주체"],"properties":{"orgType":"학부/학과소속단체","participationType":"비공연","name":"DEKHAUS","id":"STU047","class":"학생참여주체"}},{"id":"86","labels":["학생참여주체"],"properties":{"orgType":"교내소속단체","participationType":"비공연","name":"리필로드","id":"STU048","class":"학생참여주체"}},{"id":"87","labels":["학생참여주체"],"properties":{"orgType":"학부/학과소속단체","participationType":"비공연","name":"무적카메라","id":"STU049","class":"학생참여주체"}},{"id":"88","labels":["학생참여주체"],"properties":{"orgType":"개별참여단체","participationType":"비공연","name":"미소","id":"STU050","class":"학생참여주체"}},{"id":"89","labels":["학생참여주체"],"properties":{"orgType":"학부/학과소속단체","participationType":"비공연","name":"사학과","id":"STU051","class":"학생참여주체"}},{"id":"90","labels":["학생참여주체"],"properties":{"orgType":"교내소속단체","participationType":"비공연","name":"장애학생지원센터 서포터즈 모해","id":"STU052","class":"학생참여주체"}},{"id":"91","labels":["학생참여주체"],"properties":{"orgType":"학부/학과소속단체","participationType":"비공연","name":"퍼블릭스","id":"STU053","class":"학생참여주체"}},{"id":"92","labels":["학생참여주체"],"properties":{"orgType":"학부/학과소속단체","participationType":"비공연","name":"정경대학 호토그래퍼","id":"STU054","class":"학생참여주체"}},{"id":"93","labels":["학생참여주체"],"properties":{"orgType":"중앙동아리","participationType":"비공연","name":"캘리쿠","id":"STU055","class":"학생참여주체"}},{"id":"94","labels":["학생참여주체"],"properties":{"orgType":"중앙동아리","participationType":"비공연","name":"커리손으로먹기연구회","id":"STU056","class":"학생참여주체"}},{"id":"95","labels":["학생참여주체"],"properties":{"orgType":"교내소속단체","participationType":"비공연","name":"크림슨스토어","id":"STU057","class":"학생참여주체"}},{"id":"96","labels":["학생참여주체"],"properties":{"orgType":"중앙동아리","participationType":"비공연","name":"KUSEP","id":"STU058","class":"학생참여주체"}},{"id":"97","labels":["학생참여주체"],"properties":{"orgType":"애기능","participationType":"비공연","name":"네비게이토","id":"STU059","class":"학생참여주체"}},{"id":"98","labels":["학생참여주체"],"properties":{"orgType":"학부/학과소속단체","participationType":"비공연","name":"아이디어마켓","id":"STU060","class":"학생참여주체"}},{"id":"99","labels":["학생참여주체"],"properties":{"orgType":"개별참여단체","participationType":"비공연","name":"소사소시","id":"STU061","class":"학생참여주체"}},{"id":"100","labels":["학생참여주체"],"properties":{"orgType":"중앙동아리","participationType":"비공연","name":"KUSPA","id":"STU062","class":"학생참여주체"}},{"id":"101","labels":["학생참여주체"],"properties":{"orgType":"개별참여단체","participationType":"비공연","name":"DSM","id":"STU063","class":"학생참여주체"}},{"id":"102","labels":["학생참여주체"],"properties":{"orgType":"개별참여단체","participationType":"비공연","name":"평화나비","id":"STU064","class":"학생참여주체"}},{"id":"103","labels":["학생참여주체"],"properties":{"orgType":"교내소속단체","participationType":"비공연","name":"고려대학교 장애인권위원회","id":"STU065","class":"학생참여주체"}},{"id":"104","labels":["학생참여주체"],"properties":{"orgType":"교내소속단체","participationType":"비공연","name":"축구부 프런트 KUFF","id":"STU066","class":"학생참여주체"}},{"id":"105","labels":["학생참여주체"],"properties":{"orgType":"개별참여단체","participationType":"비공연","name":"고대타로","id":"STU067","class":"학생참여주체"}},{"id":"106","labels":["학생참여주체"],"properties":{"orgType":"교내소속단체","participationType":"비공연","name":"KUISA","id":"STU068","class":"학생참여주체"}},{"id":"107","labels":["학생참여주체"],"properties":{"orgType":"교내소속단체","participationType":"비공연","name":"고려대학교 체인지메이커스","id":"STU069","class":"학생참여주체"}},{"id":"108","labels":["학생참여주체"],"properties":{"orgType":"학부/학과소속단체","participationType":"비공연","name":"생명과학대학","id":"STU070","class":"학생참여주체"}},{"id":"109","labels":["학생참여주체"],"properties":{"orgType":"중앙동아리","participationType":"비공연","name":"그림마당","id":"STU071","class":"학생참여주체"}},{"id":"110","labels":["학생참여주체"],"properties":{"orgType":"개별참여단체","participationType":"비공연","name":"KUISA FC","id":"STU072","class":"학생참여주체"}},{"id":"111","labels":["학생참여주체"],"properties":{"orgType":"중앙동아리","participationType":"비공연","name":"미스디렉션","id":"STU073","class":"학생참여주체"}},{"id":"112","labels":["학생참여주체"],"properties":{"orgType":"개별참여단체","participationType":"비공연","name":"인동 고려대지부","id":"STU074","class":"학생참여주체"}},{"id":"113","labels":["학생참여주체"],"properties":{"orgType":"학부/학과소속단체 ","participationType":"비공연","name":"한사위","id":"STU075","class":"학생참여주체"}},{"id":"114","labels":["학생참여주체"],"properties":{"orgType":"학부/학과소속단체","participationType":"비공연","name":"보건정책관리학부","id":"STU076","class":"학생참여주체"}},{"id":"115","labels":["학생참여주체"],"properties":{"orgType":"개별참여단체","participationType":"비공연","name":"UNAI ASPIRE KU","id":"STU077","class":"학생참여주체"}},{"id":"116","labels":["학생참여주체"],"properties":{"orgType":"개별참여단체","participationType":"비공연","name":"고려대학교 코인노래방 소모임","id":"STU078","class":"학생참여주체"}},{"id":"117","labels":["학생참여주체"],"properties":{"orgType":"개별참여단체","participationType":"비공연","name":"후려쳐패밀리","id":"STU079","class":"학생참여주체"}},{"id":"118","labels":["학생참여주체"],"properties":{"orgType":"교내소속단체","participationType":"비공연","name":"고려대학교TV 방송국 KTN","id":"STU080","class":"학생참여주체"}},{"id":"119","labels":["학생참여주체"],"properties":{"orgType":"학부/학과소속단체","participationType":"비공연","name":"산업경영공학부","id":"STU081","class":"학생참여주체"}},{"id":"120","labels":["학생참여주체"],"properties":{"orgType":"학부/학과소속단체 ","participationType":"비공연","name":"라디안","id":"STU082","class":"학생참여주체"}},{"id":"121","labels":["학생참여주체"],"properties":{"orgType":"개별참여단체","participationType":"비공연","name":"BREA:D","id":"STU083","class":"학생참여주체"}},{"id":"122","labels":["학생참여주체"],"properties":{"orgType":"학부/학과소속단체 ","participationType":"비공연","name":"노어노문학과 봉사동아리 카란다쉬","id":"STU084","class":"학생참여주체"}},{"id":"123","labels":["조직"],"properties":{"name":"CJ바삭칩","industry":"식음료","id":"ORG001","class":"조직"}},{"id":"124","labels":["조직"],"properties":{"name":"스푼","industry":"미디어·콘텐츠","id":"ORG002","class":"조직"}},{"id":"125","labels":["조직"],"properties":{"name":"롯데호텔","industry":"숙박·관광","id":"ORG003","class":"조직"}},{"id":"126","labels":["조직"],"properties":{"name":"동아제약","industry":"의료·헬스케어","id":"ORG004","class":"조직"}},{"id":"127","labels":["조직"],"properties":{"name":"KRUSH","industry":"주류·담배","id":"ORG005","class":"조직"}},{"id":"128","labels":["조직"],"properties":{"name":"갤럭시 캠퍼스 스튜디오","industry":"IT·통신","id":"ORG006","class":"조직"}},{"id":"129","labels":["조직"],"properties":{"name":"청년피자","industry":"식음료","id":"ORG007","class":"조직"}},{"id":"130","labels":["조직"],"properties":{"name":"슈퍼너츠","industry":"식음료","id":"ORG008","class":"조직"}},{"id":"131","labels":["조직"],"properties":{"name":"JC빛소망안과","industry":"의료·헬스케어","id":"ORG009","class":"조직"}},{"id":"132","labels":["조직"],"properties":{"name":"동아일보","industry":"미디어·콘텐츠","id":"ORG010","class":"조직"}},{"id":"133","labels":["조직"],"properties":{"name":"LG유플러스","industry":"IT·통신","id":"ORG011","class":"조직"}},{"id":"134","labels":["조직"],"properties":{"name":"카카오게임즈","industry":"미디어·콘텐츠","id":"ORG012","class":"조직"}},{"id":"135","labels":["조직"],"properties":{"name":"미래에셋","industry":"금융","id":"ORG013","class":"조직"}},{"id":"136","labels":["조직"],"properties":{"name":"CEO인터내셔널","industry":"유통·패션·뷰티","id":"ORG014","class":"조직"}},{"id":"137","labels":["조직"],"properties":{"name":"남양 초코에몽","industry":"식음료","id":"ORG015","class":"조직"}},{"id":"138","labels":["조직"],"properties":{"name":"리즈랩딜리버리","industry":"의료·헬스케어","id":"ORG016","class":"조직"}},{"id":"139","labels":["조직"],"properties":{"name":"네이버웨일","industry":"IT·통신","id":"ORG017","class":"조직"}},{"id":"140","labels":["조직"],"properties":{"name":"SHEIN(쉬인)","industry":"유통·패션·뷰티","id":"ORG018","class":"조직"}},{"id":"141","labels":["조직"],"properties":{"name":"하이트진로음료","industry":"식음료","id":"ORG019","class":"조직"}},{"id":"142","labels":["조직"],"properties":{"name":"존슨앤드존슨","industry":"의료·헬스케어","id":"ORG020","class":"조직"}},{"id":"143","labels":["조직"],"properties":{"name":"GS25 데이지라거","industry":"주류·담배","id":"ORG021","class":"조직"}},{"id":"144","labels":["조직"],"properties":{"name":"롯데칠성","industry":"식음료","id":"ORG022","class":"조직"}},{"id":"145","labels":["조직"],"properties":{"name":"GS안과","industry":"의료·헬스케어","id":"ORG023","class":"조직"}},{"id":"146","labels":["조직"],"properties":{"name":"G7커피","industry":"식음료","id":"ORG024","class":"조직"}},{"id":"147","labels":["조직"],"properties":{"name":"아이코스","industry":"주류·담배","id":"ORG025","class":"조직"}},{"id":"148","labels":["조직"],"properties":{"name":"레드불","industry":"식음료","id":"ORG026","class":"조직"}},{"id":"149","labels":["조직"],"properties":{"name":"쿠팡플레이","industry":"미디어·콘텐츠","id":"ORG027","class":"조직"}}],"relationships":[{"id":"1152921504606846982","label":"HAS_DAY","start":"6","end":"0"},{"id":"1155173304420532230","label":"HAS_DAY","start":"6","end":"1"},{"id":"1157425104234217478","label":"HAS_DAY","start":"6","end":"2"},{"id":"1152921504606846983","label":"HAS_DAY","start":"7","end":"3"},{"id":"1155173304420532231","label":"HAS_DAY","start":"7","end":"4"},{"id":"1157425104234217479","label":"HAS_DAY","start":"7","end":"5"},{"id":"1152922604118474760","label":"PERFORMED_IN","start":"8","end":"0"},{"id":"1152922604118474761","label":"PERFORMED_IN","start":"9","end":"0"},{"id":"1152922604118474762","label":"PERFORMED_IN","start":"10","end":"0"},{"id":"1152922604118474763","label":"PERFORMED_IN","start":"11","end":"0"},{"id":"1152922604118474764","label":"PERFORMED_IN","start":"12","end":"0"},{"id":"1152922604118474765","label":"PERFORMED_IN","start":"13","end":"1"},{"id":"1152922604118474766","label":"PERFORMED_IN","start":"14","end":"1"},{"id":"1152922604118474767","label":"PERFORMED_IN","start":"15","end":"1"},{"id":"1152922604118474768","label":"PERFORMED_IN","start":"16","end":"1"},{"id":"1152922604118474769","label":"PERFORMED_IN","start":"17","end":"1"},{"id":"1155174403932160017","label":"PERFORMED_IN","start":"17","end":"4"},{"id":"1152922604118474770","label":"PERFORMED_IN","start":"18","end":"1"},{"id":"1152922604118474771","label":"PERFORMED_IN","start":"19","end":"2"},{"id":"1152922604118474772","label":"PERFORMED_IN","start":"20","end":"2"},{"id":"1152922604118474773","label":"PERFORMED_IN","start":"21","end":"2"},{"id":"1155174403932160021","label":"PERFORMED_IN","start":"21","end":"3"},{"id":"1152922604118474774","label":"PERFORMED_IN","start":"22","end":"2"},{"id":"1152922604118474775","label":"PERFORMED_IN","start":"23","end":"2"},{"id":"1152922604118474776","label":"PERFORMED_IN","start":"24","end":"2"},{"id":"1152922604118474777","label":"PERFORMED_IN","start":"25","end":"3"},{"id":"1152922604118474778","label":"PERFORMED_IN","start":"26","end":"3"},{"id":"1152922604118474779","label":"PERFORMED_IN","start":"27","end":"3"},{"id":"1152922604118474780","label":"PERFORMED_IN","start":"28","end":"3"},{"id":"1152922604118474781","label":"PERFORMED_IN","start":"29","end":"4"},{"id":"1152922604118474782","label":"PERFORMED_IN","start":"30","end":"4"},{"id":"1152922604118474783","label":"PERFORMED_IN","start":"31","end":"4"},{"id":"1152922604118474784","label":"PERFORMED_IN","start":"32","end":"4"},{"id":"1152922604118474785","label":"PERFORMED_IN","start":"33","end":"5"},{"id":"1152922604118474786","label":"PERFORMED_IN","start":"34","end":"5"},{"id":"1152922604118474787","label":"PERFORMED_IN","start":"35","end":"5"},{"id":"1152922604118474788","label":"PERFORMED_IN","start":"36","end":"5"},{"id":"1152922604118474789","label":"PERFORMED_IN","start":"37","end":"5"},{"id":"1152922604118474790","label":"PERFORMED_IN","start":"38","end":"5"},{"id":"1152922604118474791","label":"PERFORMED_IN","start":"39","end":"0"},{"id":"1152922604118474792","label":"PERFORMED_IN","start":"40","end":"0"},{"id":"1152922604118474793","label":"PERFORMED_IN","start":"41","end":"0"},{"id":"1155174403932160041","label":"PERFORMED_IN","start":"41","end":"3"},{"id":"1152922604118474794","label":"PERFORMED_IN","start":"42","end":"0"},{"id":"1155174403932160042","label":"PERFORMED_IN","start":"42","end":"3"},{"id":"1152922604118474795","label":"PERFORMED_IN","start":"43","end":"0"},{"id":"1152922604118474796","label":"PERFORMED_IN","start":"44","end":"0"},{"id":"1155174403932160044","label":"PERFORMED_IN","start":"44","end":"3"},{"id":"1152922604118474797","label":"PERFORMED_IN","start":"45","end":"0"},{"id":"1152922604118474798","label":"PERFORMED_IN","start":"46","end":"0"},{"id":"1152922604118474799","label":"PERFORMED_IN","start":"47","end":"1"},{"id":"1152922604118474800","label":"PERFORMED_IN","start":"48","end":"1"},{"id":"1152922604118474801","label":"PERFORMED_IN","start":"49","end":"1"},{"id":"1152922604118474802","label":"PERFORMED_IN","start":"50","end":"1"},{"id":"1152922604118474803","label":"PERFORMED_IN","start":"51","end":"1"},{"id":"1155174403932160051","label":"PERFORMED_IN","start":"51","end":"5"},{"id":"1152922604118474804","label":"PERFORMED_IN","start":"52","end":"1"},{"id":"1152922604118474805","label":"PERFORMED_IN","start":"53","end":"1"},{"id":"1152922604118474806","label":"PERFORMED_IN","start":"54","end":"1"},{"id":"1155174403932160054","label":"PERFORMED_IN","start":"54","end":"4"},{"id":"1152922604118474807","label":"PERFORMED_IN","start":"55","end":"1"},{"id":"1152922604118474808","label":"PERFORMED_IN","start":"56","end":"2"},{"id":"1155174403932160056","label":"PERFORMED_IN","start":"56","end":"4"},{"id":"1152922604118474809","label":"PERFORMED_IN","start":"57","end":"2"},{"id":"1152922604118474810","label":"PERFORMED_IN","start":"58","end":"2"},{"id":"1152922604118474811","label":"PERFORMED_IN","start":"59","end":"2"},{"id":"1152922604118474812","label":"PERFORMED_IN","start":"60","end":"2"},{"id":"1152922604118474813","label":"PERFORMED_IN","start":"61","end":"2"},{"id":"1152922604118474814","label":"PERFORMED_IN","start":"62","end":"2"},{"id":"1152922604118474815","label":"PERFORMED_IN","start":"63","end":"2"},{"id":"1155174403932160063","label":"PERFORMED_IN","start":"63","end":"3"},{"id":"1152922604118474816","label":"PERFORMED_IN","start":"64","end":"2"},{"id":"1152922604118474817","label":"PERFORMED_IN","start":"65","end":"3"},{"id":"1152922604118474818","label":"PERFORMED_IN","start":"66","end":"3"},{"id":"1152922604118474819","label":"PERFORMED_IN","start":"67","end":"3"},{"id":"1152922604118474820","label":"PERFORMED_IN","start":"68","end":"3"},{"id":"1152922604118474821","label":"PERFORMED_IN","start":"69","end":"4"},{"id":"1152922604118474822","label":"PERFORMED_IN","start":"70","end":"4"},{"id":"1152922604118474823","label":"PERFORMED_IN","start":"71","end":"4"},{"id":"1152922604118474824","label":"PERFORMED_IN","start":"72","end":"4"},{"id":"1152922604118474825","label":"PERFORMED_IN","start":"73","end":"4"},{"id":"1152922604118474826","label":"PERFORMED_IN","start":"74","end":"4"},{"id":"1152922604118474827","label":"PERFORMED_IN","start":"75","end":"5"},{"id":"1152922604118474828","label":"PERFORMED_IN","start":"76","end":"5"},{"id":"1152922604118474829","label":"PERFORMED_IN","start":"77","end":"5"},{"id":"1152922604118474830","label":"PERFORMED_IN","start":"78","end":"5"},{"id":"1152922604118474831","label":"PERFORMED_IN","start":"79","end":"5"},{"id":"1152922604118474832","label":"PERFORMED_IN","start":"80","end":"5"},{"id":"1152922604118474833","label":"PERFORMED_IN","start":"81","end":"5"},{"id":"1152923703630102610","label":"OPERATED_BOOTH_IN","start":"82","end":"0"},{"id":"1155175503443787858","label":"OPERATED_BOOTH_IN","start":"82","end":"1"},{"id":"1157427303257473106","label":"OPERATED_BOOTH_IN","start":"82","end":"2"},{"id":"1159679103071158354","label":"OPERATED_BOOTH_IN","start":"82","end":"5"},{"id":"1152923703630102611","label":"OPERATED_BOOTH_IN","start":"83","end":"0"},{"id":"1152923703630102612","label":"OPERATED_BOOTH_IN","start":"84","end":"0"},{"id":"1155175503443787860","label":"OPERATED_BOOTH_IN","start":"84","end":"1"},{"id":"1157427303257473108","label":"OPERATED_BOOTH_IN","start":"84","end":"2"},{"id":"1159679103071158356","label":"OPERATED_BOOTH_IN","start":"84","end":"3"},{"id":"1161930902884843604","label":"OPERATED_BOOTH_IN","start":"84","end":"4"},{"id":"1152923703630102613","label":"OPERATED_BOOTH_IN","start":"85","end":"2"},{"id":"1152923703630102614","label":"OPERATED_BOOTH_IN","start":"86","end":"0"},{"id":"1155175503443787862","label":"OPERATED_BOOTH_IN","start":"86","end":"1"},{"id":"1152923703630102615","label":"OPERATED_BOOTH_IN","start":"87","end":"2"},{"id":"1155175503443787863","label":"OPERATED_BOOTH_IN","start":"87","end":"3"},{"id":"1157427303257473111","label":"OPERATED_BOOTH_IN","start":"87","end":"4"},{"id":"1152923703630102616","label":"OPERATED_BOOTH_IN","start":"88","end":"0"},{"id":"1155175503443787864","label":"OPERATED_BOOTH_IN","start":"88","end":"1"},{"id":"1157427303257473112","label":"OPERATED_BOOTH_IN","start":"88","end":"2"},{"id":"1152923703630102617","label":"OPERATED_BOOTH_IN","start":"89","end":"1"},{"id":"1155175503443787865","label":"OPERATED_BOOTH_IN","start":"89","end":"3"},{"id":"1152923703630102618","label":"OPERATED_BOOTH_IN","start":"90","end":"0"},{"id":"1155175503443787866","label":"OPERATED_BOOTH_IN","start":"90","end":"1"},{"id":"1157427303257473114","label":"OPERATED_BOOTH_IN","start":"90","end":"2"},{"id":"1152923703630102619","label":"OPERATED_BOOTH_IN","start":"91","end":"0"},{"id":"1155175503443787867","label":"OPERATED_BOOTH_IN","start":"91","end":"1"},{"id":"1157427303257473115","label":"OPERATED_BOOTH_IN","start":"91","end":"3"},{"id":"1159679103071158363","label":"OPERATED_BOOTH_IN","start":"91","end":"4"},{"id":"1152923703630102620","label":"OPERATED_BOOTH_IN","start":"92","end":"0"},{"id":"1155175503443787868","label":"OPERATED_BOOTH_IN","start":"92","end":"1"},{"id":"1157427303257473116","label":"OPERATED_BOOTH_IN","start":"92","end":"3"},{"id":"1159679103071158364","label":"OPERATED_BOOTH_IN","start":"92","end":"4"},{"id":"1152923703630102621","label":"OPERATED_BOOTH_IN","start":"93","end":"0"},{"id":"1155175503443787869","label":"OPERATED_BOOTH_IN","start":"93","end":"1"},{"id":"1157427303257473117","label":"OPERATED_BOOTH_IN","start":"93","end":"3"},{"id":"1159679103071158365","label":"OPERATED_BOOTH_IN","start":"93","end":"4"},{"id":"1152923703630102622","label":"OPERATED_BOOTH_IN","start":"94","end":"0"},{"id":"1155175503443787870","label":"OPERATED_BOOTH_IN","start":"94","end":"1"},{"id":"1157427303257473118","label":"OPERATED_BOOTH_IN","start":"94","end":"2"},{"id":"1159679103071158366","label":"OPERATED_BOOTH_IN","start":"94","end":"3"},{"id":"1161930902884843614","label":"OPERATED_BOOTH_IN","start":"94","end":"4"},{"id":"1164182702698528862","label":"OPERATED_BOOTH_IN","start":"94","end":"5"},{"id":"1152923703630102623","label":"OPERATED_BOOTH_IN","start":"95","end":"1"},{"id":"1155175503443787871","label":"OPERATED_BOOTH_IN","start":"95","end":"2"},{"id":"1157427303257473119","label":"OPERATED_BOOTH_IN","start":"95","end":"5"},{"id":"1152923703630102624","label":"OPERATED_BOOTH_IN","start":"96","end":"1"},{"id":"1155175503443787872","label":"OPERATED_BOOTH_IN","start":"96","end":"3"},{"id":"1157427303257473120","label":"OPERATED_BOOTH_IN","start":"96","end":"4"},{"id":"1152923703630102625","label":"OPERATED_BOOTH_IN","start":"97","end":"0"},{"id":"1155175503443787873","label":"OPERATED_BOOTH_IN","start":"97","end":"1"},{"id":"1157427303257473121","label":"OPERATED_BOOTH_IN","start":"97","end":"2"},{"id":"1159679103071158369","label":"OPERATED_BOOTH_IN","start":"97","end":"4"},{"id":"1161930902884843617","label":"OPERATED_BOOTH_IN","start":"97","end":"5"},{"id":"1152923703630102626","label":"OPERATED_BOOTH_IN","start":"98","end":"0"},{"id":"1155175503443787874","label":"OPERATED_BOOTH_IN","start":"98","end":"4"},{"id":"1152923703630102627","label":"OPERATED_BOOTH_IN","start":"99","end":"2"},{"id":"1152923703630102628","label":"OPERATED_BOOTH_IN","start":"100","end":"0"},{"id":"1155175503443787876","label":"OPERATED_BOOTH_IN","start":"100","end":"1"},{"id":"1157427303257473124","label":"OPERATED_BOOTH_IN","start":"100","end":"3"},{"id":"1152923703630102629","label":"OPERATED_BOOTH_IN","start":"101","end":"0"},{"id":"1155175503443787877","label":"OPERATED_BOOTH_IN","start":"101","end":"1"},{"id":"1157427303257473125","label":"OPERATED_BOOTH_IN","start":"101","end":"3"},{"id":"1159679103071158373","label":"OPERATED_BOOTH_IN","start":"101","end":"4"},{"id":"1152923703630102630","label":"OPERATED_BOOTH_IN","start":"102","end":"0"},{"id":"1155175503443787878","label":"OPERATED_BOOTH_IN","start":"102","end":"1"},{"id":"1157427303257473126","label":"OPERATED_BOOTH_IN","start":"102","end":"2"},{"id":"1159679103071158374","label":"OPERATED_BOOTH_IN","start":"102","end":"3"},{"id":"1161930902884843622","label":"OPERATED_BOOTH_IN","start":"102","end":"4"},{"id":"1164182702698528870","label":"OPERATED_BOOTH_IN","start":"102","end":"5"},{"id":"1152923703630102631","label":"OPERATED_BOOTH_IN","start":"103","end":"0"},{"id":"1155175503443787879","label":"OPERATED_BOOTH_IN","start":"103","end":"1"},{"id":"1157427303257473127","label":"OPERATED_BOOTH_IN","start":"103","end":"2"},{"id":"1159679103071158375","label":"OPERATED_BOOTH_IN","start":"103","end":"3"},{"id":"1161930902884843623","label":"OPERATED_BOOTH_IN","start":"103","end":"4"},{"id":"1152923703630102632","label":"OPERATED_BOOTH_IN","start":"104","end":"1"},{"id":"1155175503443787880","label":"OPERATED_BOOTH_IN","start":"104","end":"2"},{"id":"1157427303257473128","label":"OPERATED_BOOTH_IN","start":"104","end":"4"},{"id":"1159679103071158376","label":"OPERATED_BOOTH_IN","start":"104","end":"5"},{"id":"1152923703630102633","label":"OPERATED_BOOTH_IN","start":"105","end":"0"},{"id":"1155175503443787881","label":"OPERATED_BOOTH_IN","start":"105","end":"1"},{"id":"1157427303257473129","label":"OPERATED_BOOTH_IN","start":"105","end":"2"},{"id":"1152923703630102634","label":"OPERATED_BOOTH_IN","start":"106","end":"4"},{"id":"1152923703630102635","label":"OPERATED_BOOTH_IN","start":"107","end":"4"},{"id":"1152923703630102636","label":"OPERATED_BOOTH_IN","start":"108","end":"3"},{"id":"1152923703630102637","label":"OPERATED_BOOTH_IN","start":"109","end":"4"},{"id":"1155175503443787885","label":"OPERATED_BOOTH_IN","start":"109","end":"5"},{"id":"1152923703630102638","label":"OPERATED_BOOTH_IN","start":"110","end":"3"},{"id":"1152923703630102639","label":"OPERATED_BOOTH_IN","start":"111","end":"3"},{"id":"1152923703630102640","label":"OPERATED_BOOTH_IN","start":"112","end":"3"},{"id":"1152923703630102641","label":"OPERATED_BOOTH_IN","start":"113","end":"4"},{"id":"1152923703630102642","label":"OPERATED_BOOTH_IN","start":"114","end":"3"},{"id":"1152923703630102643","label":"OPERATED_BOOTH_IN","start":"115","end":"4"},{"id":"1152923703630102644","label":"OPERATED_BOOTH_IN","start":"116","end":"4"},{"id":"1152923703630102645","label":"OPERATED_BOOTH_IN","start":"117","end":"4"},{"id":"1152923703630102646","label":"OPERATED_BOOTH_IN","start":"118","end":"4"},{"id":"1152923703630102647","label":"OPERATED_BOOTH_IN","start":"119","end":"3"},{"id":"1152923703630102648","label":"OPERATED_BOOTH_IN","start":"120","end":"3"},{"id":"1152923703630102649","label":"OPERATED_BOOTH_IN","start":"121","end":"3"},{"id":"1155175503443787897","label":"OPERATED_BOOTH_IN","start":"121","end":"4"},{"id":"1157427303257473145","label":"OPERATED_BOOTH_IN","start":"121","end":"5"},{"id":"1152923703630102650","label":"OPERATED_BOOTH_IN","start":"122","end":"5"},{"id":"1152923703630102651","label":"OPERATED_BOOTH_IN","start":"123","end":"0"},{"id":"1155175503443787899","label":"OPERATED_BOOTH_IN","start":"123","end":"1"},{"id":"1157427303257473147","label":"OPERATED_BOOTH_IN","start":"123","end":"2"},{"id":"1152923703630102652","label":"OPERATED_BOOTH_IN","start":"124","end":"0"},{"id":"1155175503443787900","label":"OPERATED_BOOTH_IN","start":"124","end":"1"},{"id":"1152923703630102653","label":"OPERATED_BOOTH_IN","start":"125","end":"0"},{"id":"1155175503443787901","label":"OPERATED_BOOTH_IN","start":"125","end":"1"},{"id":"1157427303257473149","label":"OPERATED_BOOTH_IN","start":"125","end":"2"},{"id":"1152923703630102654","label":"OPERATED_BOOTH_IN","start":"126","end":"0"},{"id":"1155175503443787902","label":"OPERATED_BOOTH_IN","start":"126","end":"1"},{"id":"1157427303257473150","label":"OPERATED_BOOTH_IN","start":"126","end":"2"},{"id":"1152923703630102655","label":"OPERATED_BOOTH_IN","start":"127","end":"0"},{"id":"1155175503443787903","label":"OPERATED_BOOTH_IN","start":"127","end":"1"},{"id":"1157427303257473151","label":"OPERATED_BOOTH_IN","start":"127","end":"2"},{"id":"1152923703630102656","label":"OPERATED_BOOTH_IN","start":"128","end":"0"},{"id":"1155175503443787904","label":"OPERATED_BOOTH_IN","start":"128","end":"1"},{"id":"1157427303257473152","label":"OPERATED_BOOTH_IN","start":"128","end":"2"},{"id":"1152923703630102657","label":"OPERATED_BOOTH_IN","start":"129","end":"0"},{"id":"1155175503443787905","label":"OPERATED_BOOTH_IN","start":"129","end":"1"},{"id":"1157427303257473153","label":"OPERATED_BOOTH_IN","start":"129","end":"2"},{"id":"1152923703630102658","label":"OPERATED_BOOTH_IN","start":"130","end":"0"},{"id":"1155175503443787906","label":"OPERATED_BOOTH_IN","start":"130","end":"1"},{"id":"1157427303257473154","label":"OPERATED_BOOTH_IN","start":"130","end":"2"},{"id":"1152923703630102659","label":"OPERATED_BOOTH_IN","start":"131","end":"1"},{"id":"1155175503443787907","label":"OPERATED_BOOTH_IN","start":"131","end":"2"},{"id":"1152923703630102660","label":"OPERATED_BOOTH_IN","start":"132","end":"1"},{"id":"1152923703630102661","label":"OPERATED_BOOTH_IN","start":"133","end":"1"},{"id":"1155175503443787909","label":"OPERATED_BOOTH_IN","start":"133","end":"2"},{"id":"1152923703630102662","label":"OPERATED_BOOTH_IN","start":"134","end":"1"},{"id":"1155175503443787910","label":"OPERATED_BOOTH_IN","start":"134","end":"2"},{"id":"1152923703630102663","label":"OPERATED_BOOTH_IN","start":"135","end":"2"},{"id":"1152923703630102664","label":"OPERATED_BOOTH_IN","start":"136","end":"2"},{"id":"1152923703630102665","label":"OPERATED_BOOTH_IN","start":"137","end":"2"},{"id":"1152923703630102666","label":"OPERATED_BOOTH_IN","start":"138","end":"2"},{"id":"1152923703630102667","label":"OPERATED_BOOTH_IN","start":"139","end":"3"},{"id":"1155175503443787915","label":"OPERATED_BOOTH_IN","start":"139","end":"4"},{"id":"1152923703630102668","label":"OPERATED_BOOTH_IN","start":"140","end":"4"},{"id":"1152923703630102669","label":"OPERATED_BOOTH_IN","start":"141","end":"5"},{"id":"1152923703630102670","label":"OPERATED_BOOTH_IN","start":"142","end":"3"},{"id":"1155175503443787918","label":"OPERATED_BOOTH_IN","start":"142","end":"4"},{"id":"1152923703630102671","label":"OPERATED_BOOTH_IN","start":"143","end":"3"},{"id":"1155175503443787919","label":"OPERATED_BOOTH_IN","start":"143","end":"4"},{"id":"1152923703630102672","label":"OPERATED_BOOTH_IN","start":"144","end":"3"},{"id":"1155175503443787920","label":"OPERATED_BOOTH_IN","start":"144","end":"4"},{"id":"1157427303257473168","label":"OPERATED_BOOTH_IN","start":"144","end":"5"},{"id":"1152923703630102673","label":"OPERATED_BOOTH_IN","start":"145","end":"3"},{"id":"1152923703630102674","label":"OPERATED_BOOTH_IN","start":"146","end":"3"},{"id":"1152923703630102675","label":"OPERATED_BOOTH_IN","start":"147","end":"3"},{"id":"1155175503443787923","label":"OPERATED_BOOTH_IN","start":"147","end":"4"},{"id":"1157427303257473171","label":"OPERATED_BOOTH_IN","start":"147","end":"5"},{"id":"1152923703630102676","label":"OPERATED_BOOTH_IN","start":"148","end":"3"},{"id":"1152923703630102677","label":"OPERATED_BOOTH_IN","start":"149","end":"3"}]}
+        }
+      };
+
+      /* =======================================================================
+         [유틸리티] XSS 방지 및 안전한 문자열 처리
+         ======================================================================= */
+      function escapeHtml(value) {
+        if (value === null || value === undefined) return "";
+        return String(value)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function normalizeText(str) {
+        return String(str || "").trim().toLowerCase();
+      }
+
+      let toastTimer = null;
+      function showToast(message) {
+        const toast = document.getElementById("toast-notice");
+        toast.textContent = message;
+        toast.classList.add("is-visible");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toast.classList.remove("is-visible");
+        }, 2400);
+      }
+
+      /* =======================================================================
+         [라우팅] 해시 기반 3페이지 전환 (#about, #projects, #explore)
+         ======================================================================= */
+      const VALID_ROUTES = ["about", "projects", "explore"];
+      let currentRoute = "about";
+      let graphInitialized = false;
+
+      function parseHashRoute() {
+        const rawHash = (window.location.hash || "#about").replace(/^#/, "");
+        const routePart = rawHash.split("?")[0].trim().toLowerCase();
+        return VALID_ROUTES.includes(routePart) ? routePart : "about";
+      }
+
+      function navigateTo(route, pushHash) {
+        if (!VALID_ROUTES.includes(route)) route = "about";
+        currentRoute = route;
+
+        if (pushHash !== false && window.location.hash !== "#" + route) {
+          window.location.hash = "#" + route;
+        }
+
+        document.querySelectorAll(".page-view").forEach(function (el) {
+          el.classList.remove("is-active");
+        });
+        const targetView = document.getElementById("page-" + route);
+        if (targetView) targetView.classList.add("is-active");
+
+        document.querySelectorAll(".nav-link").forEach(function (link) {
+          const isMatch = link.getAttribute("data-route") === route;
+          link.classList.toggle("is-active", isMatch);
+          if (isMatch) {
+            link.setAttribute("aria-current", "page");
+          } else {
+            link.removeAttribute("aria-current");
+          }
+        });
+
+        window.scrollTo({ top: 0, behavior: "auto" });
+
+        if (route === "explore") {
+          if (!graphInitialized) {
+            initGraphExplorer();
+            graphInitialized = true;
+          } else {
+            fitGraphToViewport();
+          }
+        }
+      }
+
+      window.addEventListener("hashchange", function () {
+        navigateTo(parseHashRoute(), false);
+      });
+
+      document.getElementById("home-btn").addEventListener("click", function () {
+        navigateTo("about", true);
+      });
+
+      /* =======================================================================
+         [데이터 정규화] Neo4j JSON 파서 (정적/원본 JSON 라인 포맷 모두 지원)
+         ======================================================================= */
+      function normalizeGraphData(graphSection) {
+        const raw = graphSection && graphSection.raw ? graphSection.raw : graphSection;
+        const nodeMap = new Map();
+        const rels = [];
+
+        if (Array.isArray(raw) && raw[0] && typeof raw[0].data === "string") {
+          const lines = raw[0].data.split("\n");
+          lines.forEach(function (line) {
+            const trimmed = line.trim();
+            if (!trimmed) return;
+            const obj = JSON.parse(trimmed);
+            if (obj.type === "node") {
+              nodeMap.set(String(obj.id), {
+                id: String(obj.id),
+                labels: obj.labels || [],
+                properties: obj.properties || {}
+              });
+            } else if (obj.type === "relationship") {
+              rels.push({
+                id: String(obj.id),
+                label: obj.label,
+                start: String(obj.start && obj.start.id !== undefined ? obj.start.id : obj.start),
+                end: String(obj.end && obj.end.id !== undefined ? obj.end.id : obj.end)
+              });
+            }
+          });
+        } else if (raw && Array.isArray(raw.nodes) && Array.isArray(raw.relationships)) {
+          raw.nodes.forEach(function (n) {
+            nodeMap.set(String(n.id), {
+              id: String(n.id),
+              labels: Array.isArray(n.labels) ? n.labels : [n.properties && n.properties.class ? n.properties.class : "노드"],
+              properties: n.properties || {}
+            });
+          });
+          raw.relationships.forEach(function (r) {
+            rels.push({
+              id: String(r.id),
+              label: r.label,
+              start: String(r.start),
+              end: String(r.end)
+            });
+          });
+        }
+
+        const nodes = Array.from(nodeMap.values());
+        return { nodes: nodes, relationships: rels, nodeMap: nodeMap };
+      }
+
+      const GRAPH_STORE = normalizeGraphData(PORTFOLIO_DATA.graphData);
+
+      /* =======================================================================
+         [PAGE 01 렌더링] 자기소개 (About)
+         ======================================================================= */
+      function renderAboutPage() {
+        const p = PORTFOLIO_DATA.profile;
+        document.getElementById("header-brand-name").textContent = p.name;
+        document.getElementById("about-kicker").textContent = p.kicker;
+        document.getElementById("about-top-affiliation").textContent = p.affiliation;
+        document.getElementById("about-hero-name").textContent = p.name;
+        document.getElementById("about-hero-en-name").textContent = p.englishName;
+        document.getElementById("about-hero-affiliation").textContent = p.affiliation + " · " + p.admissionYear + "년 입학";
+        document.getElementById("about-hero-bio").textContent = p.bio;
+
+        // 우측 스펙 패널
+        const specList = document.getElementById("about-spec-list");
+        specList.innerHTML = p.specs.map(function (item) {
+          return '<li class="hero-spec-item">' +
+            '<span class="hero-spec-key">' + escapeHtml(item.label) + '</span>' +
+            '<span class="hero-spec-val">' + escapeHtml(item.value) + '</span>' +
+            '</li>';
+        }).join("");
+
+        // 하단 동적 지표 스트립
+        const kpis = [
+          { num: String(PORTFOLIO_DATA.projects.length), label: "아카이브 프로젝트" },
+          { num: String(GRAPH_STORE.nodes.length), label: "구축 지식그래프 노드" },
+          { num: String(GRAPH_STORE.relationships.length), label: "구축 관계 데이터" },
+          { num: String(PORTFOLIO_DATA.skills.length), label: "핵심 역량 영역" }
+        ];
+        document.getElementById("about-kpi-strip").innerHTML = kpis.map(function (k) {
+          return '<div class="hero-kpi-item">' +
+            '<span class="hero-kpi-num tabular-nums">' + escapeHtml(k.num) + '</span>' +
+            '<span class="hero-kpi-label">' + escapeHtml(k.label) + '</span>' +
+            '</div>';
+        }).join("");
+
+        // 01. 학력
+        document.getElementById("about-education-list").innerHTML = PORTFOLIO_DATA.education.map(function (edu) {
+          return '<article class="record-item">' +
+            '<div class="record-meta">' +
+              '<span class="record-period">' + escapeHtml(edu.period) + '</span>' +
+              '<span aria-hidden="true">·</span>' +
+              '<span>' + escapeHtml(edu.status) + '</span>' +
+            '</div>' +
+            '<h3 class="record-title">' + escapeHtml(edu.school) + '</h3>' +
+            '<p class="record-sub">' + escapeHtml(edu.major) + ' / ' + escapeHtml(edu.doubleMajor) + '</p>' +
+            '<p class="record-desc">' + escapeHtml(edu.description) + '</p>' +
+          '</article>';
+        }).join("");
+
+        // 02. 주요 경력
+        const expEl = document.getElementById("about-experience-list");
+        if (PORTFOLIO_DATA.experiences.length === 0) {
+          expEl.innerHTML = '<div class="archive-empty-note">' +
+            '현재 등록된 외부 직장·인턴 경력이 없습니다. 확인되지 않은 이력은 임의로 기재하지 않았으며, ' +
+            '새로운 경력이 추가되면 <code style="font-family: var(--font-mono);">PORTFOLIO_DATA.experiences</code> 배열을 통해 이 영역과 타임라인에 자동으로 표시됩니다.' +
+            '</div>';
+        } else {
+          const sortedExp = PORTFOLIO_DATA.experiences.slice().sort(function (a, b) {
+            return String(b.sortDate).localeCompare(String(a.sortDate));
+          });
+          expEl.innerHTML = '<div class="record-list">' + sortedExp.map(function (exp) {
+            return '<article class="record-item">' +
+              '<div class="record-meta">' +
+                '<span class="record-period">' + escapeHtml(exp.period) + '</span>' +
+                '<span aria-hidden="true">·</span>' +
+                '<span>' + escapeHtml(exp.type) + '</span>' +
+              '</div>' +
+              '<h3 class="record-title">' + escapeHtml(exp.role) + '</h3>' +
+              '<p class="record-sub">' + escapeHtml(exp.organization) + '</p>' +
+              '<p class="record-desc">' + escapeHtml(exp.summary) + '</p>' +
+            '</article>';
+          }).join("") + '</div>';
+        }
+
+        // 03. 주요 활동
+        document.getElementById("about-activities-list").innerHTML = PORTFOLIO_DATA.activities.map(function (act) {
+          const projectBtn = act.linkedProjectId
+            ? '<div style="margin-top: 10px;"><button type="button" class="btn btn-outline js-open-project-btn" data-project-id="' + escapeHtml(act.linkedProjectId) + '" style="min-height: 34px; padding: 5px 12px; font-size: 12.5px;">관련 프로젝트 상세 보기</button></div>'
+            : '';
+          return '<article class="record-item">' +
+            '<div class="record-meta">' +
+              '<span class="record-period">' + escapeHtml(act.period) + '</span>' +
+              '<span aria-hidden="true">·</span>' +
+              '<span>' + escapeHtml(act.category) + '</span>' +
+            '</div>' +
+            '<h3 class="record-title">' + escapeHtml(act.title) + '</h3>' +
+            '<p class="record-sub">' + escapeHtml(act.organization) + ' — ' + escapeHtml(act.role) + '</p>' +
+            '<p class="record-desc">' + escapeHtml(act.description) + '</p>' +
+            projectBtn +
+          '</article>';
+        }).join("");
+
+        // 04. 핵심 역량 (3열 아키텍처 카드)
+        document.getElementById("about-skills-grid").innerHTML = PORTFOLIO_DATA.skills.map(function (sk) {
+          const darkCls = sk.theme === "dark" ? " is-dark dark-surface" : "";
+          const itemsHtml = sk.items.map(function (it) {
+            return '<li>' + escapeHtml(it) + '</li>';
+          }).join("");
+          return '<article class="contrast-card' + darkCls + '">' +
+            '<div>' +
+              '<div class="contrast-card-index">' + escapeHtml(sk.index) + '</div>' +
+              '<h3 class="contrast-card-title">' + escapeHtml(sk.title) + '</h3>' +
+              '<p class="contrast-card-desc">' + escapeHtml(sk.description) + '</p>' +
+            '</div>' +
+            '<ul class="contrast-card-list">' + itemsHtml + '</ul>' +
+          '</article>';
+        }).join("");
+
+        // 05. 경력 및 활동 타임라인 (최신순 자동 병합 정렬)
+        const timelineEntries = [];
+        PORTFOLIO_DATA.experiences.forEach(function (e) {
+          timelineEntries.push({
+            sortDate: e.sortDate || "0000-00",
+            period: e.period,
+            kind: "경력 · " + (e.type || "실무"),
+            title: e.role,
+            org: e.organization,
+            desc: e.summary
+          });
+        });
+        PORTFOLIO_DATA.activities.forEach(function (a) {
+          timelineEntries.push({
+            sortDate: a.sortDate || "0000-00",
+            period: a.period,
+            kind: a.category || "활동",
+            title: a.title,
+            org: a.organization + " · " + a.role,
+            desc: a.description
+          });
+        });
+        PORTFOLIO_DATA.education.forEach(function (ed) {
+          timelineEntries.push({
+            sortDate: ed.sortDate || "0000-00",
+            period: ed.period,
+            kind: "학력",
+            title: ed.school,
+            org: ed.major + " · " + ed.doubleMajor,
+            desc: ed.description
+          });
+        });
+
+        timelineEntries.sort(function (a, b) {
+          return String(b.sortDate).localeCompare(String(a.sortDate));
+        });
+
+        document.getElementById("about-timeline-list").innerHTML = timelineEntries.map(function (row) {
+          return '<div class="timeline-row">' +
+            '<div class="timeline-date-col">' +
+              '<span class="timeline-period tabular-nums">' + escapeHtml(row.period) + '</span>' +
+              '<span class="timeline-kind">' + escapeHtml(row.kind) + '</span>' +
+            '</div>' +
+            '<div>' +
+              '<h3 class="timeline-body-title">' + escapeHtml(row.title) + '</h3>' +
+              '<p class="timeline-body-org">' + escapeHtml(row.org) + '</p>' +
+              '<p class="timeline-body-desc">' + escapeHtml(row.desc) + '</p>' +
+            '</div>' +
+          '</div>';
+        }).join("");
+
+        // 06. 관심 분야 및 진로 방향
+        document.getElementById("about-interests-grid").innerHTML = p.interests.map(function (item) {
+          return '<div class="keyval-cell">' +
+            '<span class="keyval-label">' + escapeHtml(item.label) + '</span>' +
+            '<span class="keyval-value">' + escapeHtml(item.value) + '</span>' +
+          '</div>';
+        }).join("");
+
+        // 07. 수상 및 성과
+        const awardsEl = document.getElementById("about-awards-list");
+        let awardsHtml = "";
+        if (PORTFOLIO_DATA.awards.length > 0) {
+          awardsHtml += '<div class="record-list" style="margin-bottom: 18px;">' + PORTFOLIO_DATA.awards.map(function (aw) {
+            return '<article class="record-item">' +
+              '<div class="record-meta"><span class="record-period">' + escapeHtml(aw.date) + '</span><span aria-hidden="true">·</span><span>' + escapeHtml(aw.issuer) + '</span></div>' +
+              '<h3 class="record-title">' + escapeHtml(aw.title) + '</h3>' +
+              '<p class="record-desc">' + escapeHtml(aw.description) + '</p>' +
+            '</article>';
+          }).join("") + '</div>';
+        } else {
+          awardsHtml += '<div class="archive-empty-note" style="margin-bottom: 16px;">' +
+            '현재 등록된 공식 수상 이력은 없으며, 확인되지 않은 수상 내역은 기재하지 않았습니다.' +
+            '</div>';
+        }
+        if (PORTFOLIO_DATA.verifiedOutcomesNote && PORTFOLIO_DATA.verifiedOutcomesNote.length > 0) {
+          awardsHtml += '<div style="font-size: 13px; font-weight: 700; color: var(--text-primary); margin-bottom: 8px;">확인된 주요 프로젝트 산출 성과</div>' +
+            '<ul style="margin: 0; padding-left: 18px; color: var(--text-secondary); font-size: 13.5px; display: grid; gap: 6px;">' +
+            PORTFOLIO_DATA.verifiedOutcomesNote.map(function (note) {
+              return '<li>' + escapeHtml(note) + '</li>';
+            }).join("") + '</ul>';
+        }
+        awardsEl.innerHTML = awardsHtml;
+
+        // 08. 연락 방법 및 외부 프로필 링크
+        const c = PORTFOLIO_DATA.contacts;
+        const contactCards = [];
+
+        if (c.email) {
+          contactCards.push(
+            '<div class="contact-card is-link">' +
+              '<div>' +
+                '<div class="contact-label">이메일 (Email)</div>' +
+                '<div class="contact-value">' + escapeHtml(c.email) + '</div>' +
+              '</div>' +
+              '<div class="contact-action-group">' +
+                '<a href="mailto:' + escapeHtml(c.email) + '" class="btn btn-primary" style="min-height: 36px; padding: 6px 12px;">메일 보내기</a>' +
+                '<button type="button" class="btn btn-outline js-copy-btn" data-copy="' + escapeHtml(c.email) + '" style="min-height: 36px; padding: 6px 12px;">복사</button>' +
+              '</div>' +
+            '</div>'
+          );
+        }
+
+        if (c.linkedinUrl) {
+          contactCards.push(
+            '<a href="' + escapeHtml(c.linkedinUrl) + '" target="_blank" rel="noopener noreferrer" class="contact-card is-link">' +
+              '<div><div class="contact-label">LinkedIn</div><div class="contact-value">' + escapeHtml(c.linkedinUrl) + '</div></div>' +
+              '<span class="btn btn-outline" style="min-height: 36px; padding: 6px 12px;">프로필 열기</span>' +
+            '</a>'
+          );
+        } else {
+          contactCards.push(
+            '<div class="contact-card">' +
+              '<div><div class="contact-label">LinkedIn</div><div class="contact-value is-unconfigured">프로필 URL 미등록 (PORTFOLIO_DATA.contacts.linkedinUrl 입력 시 활성화)</div></div>' +
+            '</div>'
+          );
+        }
+
+        if (c.wikiUrl) {
+          contactCards.push(
+            '<a href="' + escapeHtml(c.wikiUrl) + '" target="_blank" rel="noopener noreferrer" class="contact-card is-link">' +
+              '<div><div class="contact-label">디지털인문학 위키 프로필</div><div class="contact-value">사용자:최우진 (dh.aks.ac.kr)</div></div>' +
+              '<span class="btn btn-outline" style="min-height: 36px; padding: 6px 12px;">문서 이동</span>' +
+            '</a>'
+          );
+        }
+
+        if (c.githubUrl) {
+          contactCards.push(
+            '<a href="' + escapeHtml(c.githubUrl) + '" target="_blank" rel="noopener noreferrer" class="contact-card is-link">' +
+              '<div><div class="contact-label">GitHub</div><div class="contact-value">' + escapeHtml(c.githubUrl) + '</div></div>' +
+              '<span class="btn btn-outline" style="min-height: 36px; padding: 6px 12px;">저장소 이동</span>' +
+            '</a>'
+          );
+        } else {
+          contactCards.push(
+            '<div class="contact-card">' +
+              '<div><div class="contact-label">GitHub / SNS</div><div class="contact-value is-unconfigured">' + escapeHtml(c.instagramNote || "외부 링크 미등록 (데이터 영역에서 추가 가능)") + '</div></div>' +
+            '</div>'
+          );
+        }
+
+        document.getElementById("about-contact-grid").innerHTML = contactCards.join("");
+
+        // 히어로 연락처 점프 버튼
+        document.getElementById("hero-contact-jump").addEventListener("click", function (e) {
+          e.preventDefault();
+          const el = document.getElementById("about-contact");
+          if (el) el.scrollIntoView({ behavior: "smooth" });
+        });
+      }
+
+      /* =======================================================================
+         [PAGE 02 렌더링] 프로젝트 (Projects) + 필터/검색/정렬 + 상세 모달
+         ======================================================================= */
+      const projectFilterState = {
+        query: "",
+        category: "전체",
+        year: "전체",
+        status: "전체",
+        sort: "newest"
+      };
+
+      function initProjectsPage() {
+        const projects = PORTFOLIO_DATA.projects;
+        const categories = ["전체"];
+        const years = new Set();
+        const statuses = new Set();
+
+        projects.forEach(function (pr) {
+          if (pr.category && !categories.includes(pr.category)) categories.push(pr.category);
+          if (pr.year) years.add(String(pr.year));
+          if (pr.status) statuses.add(pr.status);
+        });
+
+        // 카테고리 탭
+        const tabsEl = document.getElementById("project-category-tabs");
+        tabsEl.innerHTML = categories.map(function (cat) {
+          const active = projectFilterState.category === cat ? " is-active" : "";
+          return '<button type="button" class="seg-btn' + active + '" data-cat="' + escapeHtml(cat) + '" role="tab">' + escapeHtml(cat) + '</button>';
+        }).join("");
+
+        // 연도 드롭다운
+        const yearSel = document.getElementById("project-year-filter");
+        const sortedYears = Array.from(years).sort(function (a, b) { return b.localeCompare(a); });
+        yearSel.innerHTML = '<option value="전체">전체 연도</option>' +
+          sortedYears.map(function (y) { return '<option value="' + escapeHtml(y) + '">' + escapeHtml(y) + '년</option>'; }).join("");
+
+        // 진행 상태 드롭다운
+        const statusSel = document.getElementById("project-status-filter");
+        statusSel.innerHTML = '<option value="전체">전체 상태</option>' +
+          Array.from(statuses).map(function (st) { return '<option value="' + escapeHtml(st) + '">' + escapeHtml(st) + '</option>'; }).join("");
+
+        // 이벤트 바인딩
+        document.getElementById("project-search").addEventListener("input", function (e) {
+          projectFilterState.query = e.target.value;
+          renderProjectsGrid();
+        });
+
+        yearSel.addEventListener("change", function (e) {
+          projectFilterState.year = e.target.value;
+          renderProjectsGrid();
+        });
+
+        statusSel.addEventListener("change", function (e) {
+          projectFilterState.status = e.target.value;
+          renderProjectsGrid();
+        });
+
+        document.getElementById("project-sort").addEventListener("change", function (e) {
+          projectFilterState.sort = e.target.value;
+          renderProjectsGrid();
+        });
+
+        tabsEl.addEventListener("click", function (e) {
+          const btn = e.target.closest("button[data-cat]");
+          if (!btn) return;
+          projectFilterState.category = btn.getAttribute("data-cat");
+          tabsEl.querySelectorAll(".seg-btn").forEach(function (b) {
+            b.classList.toggle("is-active", b === btn);
+          });
+          renderProjectsGrid();
+        });
+
+        document.getElementById("project-reset-btn").addEventListener("click", function () {
+          projectFilterState.query = "";
+          projectFilterState.category = "전체";
+          projectFilterState.year = "전체";
+          projectFilterState.status = "전체";
+          projectFilterState.sort = "newest";
+          document.getElementById("project-search").value = "";
+          yearSel.value = "전체";
+          statusSel.value = "전체";
+          document.getElementById("project-sort").value = "newest";
+          tabsEl.querySelectorAll(".seg-btn").forEach(function (b) {
+            b.classList.toggle("is-active", b.getAttribute("data-cat") === "전체");
+          });
+          renderProjectsGrid();
+        });
+
+        renderProjectsGrid();
+      }
+
+      function renderProjectsGrid() {
+        const q = normalizeText(projectFilterState.query);
+        let filtered = PORTFOLIO_DATA.projects.filter(function (pr) {
+          if (projectFilterState.category !== "전체" && pr.category !== projectFilterState.category) return false;
+          if (projectFilterState.year !== "전체" && String(pr.year) !== projectFilterState.year) return false;
+          if (projectFilterState.status !== "전체" && pr.status !== projectFilterState.status) return false;
+          if (q) {
+            const haystack = [
+              pr.title, pr.subtitle, pr.category, pr.summary, pr.role,
+              (pr.skills || []).join(" "), (pr.outcomes || []).join(" ")
+            ].join(" ").toLowerCase();
+            if (!haystack.includes(q)) return false;
+          }
+          return true;
+        });
+
+        filtered.sort(function (a, b) {
+          const cmp = String(b.sortDate || "").localeCompare(String(a.sortDate || ""));
+          return projectFilterState.sort === "newest" ? cmp : -cmp;
+        });
+
+        document.getElementById("project-count-label").textContent =
+          "표시 중 " + filtered.length + "건 / 전체 " + PORTFOLIO_DATA.projects.length + "건";
+
+        const grid = document.getElementById("projects-grid");
+        if (filtered.length === 0) {
+          grid.innerHTML = '<div class="board-section" style="grid-column: 1 / -1; text-align: center;">' +
+            '<p style="margin: 0 0 12px; color: var(--text-secondary);">조건에 일치하는 프로젝트가 없습니다.</p>' +
+            '<button type="button" id="empty-reset-proj-btn" class="btn btn-primary">전체 프로젝트 보기</button>' +
+          '</div>';
+          document.getElementById("empty-reset-proj-btn").addEventListener("click", function () {
+            document.getElementById("project-reset-btn").click();
+          });
+          return;
+        }
+
+        grid.innerHTML = filtered.map(function (pr) {
+          const facts = [];
+          if (pr.role) {
+            facts.push('<div class="project-fact-row"><span class="project-fact-key">참여 역할</span><span class="project-fact-val">' + escapeHtml(pr.role) + '</span></div>');
+          }
+          if (pr.outcomes && pr.outcomes.length > 0) {
+            facts.push('<div class="project-fact-row"><span class="project-fact-key">주요 성과</span><span class="project-fact-val">' + escapeHtml(pr.outcomes[0]) + '</span></div>');
+          }
+          if (pr.skills && pr.skills.length > 0) {
+            facts.push('<div class="project-fact-row"><span class="project-fact-key">활용 역량</span><span class="project-fact-val">' + escapeHtml(pr.skills.join(" · ")) + '</span></div>');
+          }
+
+          const linksHtml = (pr.links || []).map(function (lk) {
+            if (lk.route) {
+              return '<a href="' + escapeHtml(lk.route) + '" class="btn btn-outline" style="min-height: 36px; padding: 6px 12px;">' + escapeHtml(lk.label) + '</a>';
+            }
+            if (lk.url) {
+              return '<a href="' + escapeHtml(lk.url) + '" target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="min-height: 36px; padding: 6px 12px;">' + escapeHtml(lk.label) + '</a>';
+            }
+            return "";
+          }).join("");
+
+          return '<article class="project-card">' +
+            '<div>' +
+              '<div class="project-card-top-rule">' +
+                '<div class="project-meta-line">' +
+                  (pr.category ? '<span>' + escapeHtml(pr.category) + '</span>' : '') +
+                  (pr.period ? '<span aria-hidden="true">·</span><span class="tabular-nums">' + escapeHtml(pr.period) + '</span>' : '') +
+                '</div>' +
+                (pr.status ? '<span class="project-status-text">' + escapeHtml(pr.status) + '</span>' : '') +
+              '</div>' +
+              '<button type="button" class="project-title-btn js-open-project-btn" data-project-id="' + escapeHtml(pr.id) + '">' +
+                '<h2 class="project-title">' + escapeHtml(pr.title) + '</h2>' +
+                (pr.subtitle ? '<p class="project-subtitle">' + escapeHtml(pr.subtitle) + '</p>' : '') +
+              '</button>' +
+              (pr.summary ? '<p class="project-summary">' + escapeHtml(pr.summary) + '</p>' : '') +
+              (facts.length ? '<div class="project-fact-grid">' + facts.join("") + '</div>' : '') +
+            '</div>' +
+            '<div class="project-card-footer">' +
+              '<button type="button" class="btn btn-primary js-open-project-btn" data-project-id="' + escapeHtml(pr.id) + '">상세 내용 보기</button>' +
+              '<div class="project-footer-links">' + linksHtml + '</div>' +
+            '</div>' +
+          '</article>';
+        }).join("");
+      }
+
+      /* 프로젝트 상세 모달 */
+      const modalBackdrop = document.getElementById("project-modal-backdrop");
+      const modalCloseBtn = document.getElementById("modal-close-btn");
+
+      function openProjectModal(projectId) {
+        const pr = PORTFOLIO_DATA.projects.find(function (item) { return item.id === projectId; });
+        if (!pr) return;
+
+        document.getElementById("modal-project-meta").textContent =
+          [pr.category, pr.period, pr.status].filter(Boolean).join(" · ");
+        document.getElementById("modal-project-title").textContent = pr.title;
+        document.getElementById("modal-project-subtitle").textContent = pr.subtitle || "";
+
+        const body = document.getElementById("modal-project-body");
+        let html = "";
+
+        html += '<section><h3 class="detail-block-title">프로젝트 개요</h3>' +
+          '<p style="margin: 0 0 12px; color: var(--text-secondary); line-height: 1.7;">' + escapeHtml(pr.summary) + '</p>' +
+          '<div class="project-fact-grid">' +
+            (pr.role ? '<div class="project-fact-row"><span class="project-fact-key">참여 역할</span><span class="project-fact-val">' + escapeHtml(pr.role) + '</span></div>' : '') +
+            (pr.details && pr.details.course ? '<div class="project-fact-row"><span class="project-fact-key">교과목/소속</span><span class="project-fact-val">' + escapeHtml(pr.details.course) + '</span></div>' : '') +
+            (pr.details && pr.details.team ? '<div class="project-fact-row"><span class="project-fact-key">팀 구성</span><span class="project-fact-val">' + escapeHtml(pr.details.team) + '</span></div>' : '') +
+            (pr.skills ? '<div class="project-fact-row"><span class="project-fact-key">활용 기술</span><span class="project-fact-val">' + escapeHtml(pr.skills.join(" · ")) + '</span></div>' : '') +
+          '</div></section>';
+
+        if (pr.outcomes && pr.outcomes.length > 0) {
+          html += '<section><h3 class="detail-block-title">주요 성과</h3>' +
+            '<ul style="margin: 0; padding-left: 18px; display: grid; gap: 6px; color: var(--text-secondary);">' +
+            pr.outcomes.map(function (o) { return '<li>' + escapeHtml(o) + '</li>'; }).join("") +
+            '</ul></section>';
+        }
+
+        const d = pr.details || {};
+        if (d.targets) {
+          html += '<section><h3 class="detail-block-title">분석 대상 및 지식그래프 구조</h3>' +
+            '<div class="data-table-wrap" style="margin-bottom: 14px;"><table class="data-table"><thead><tr><th>연도</th><th>축제명</th><th>개최 기간</th></tr></thead><tbody>' +
+            d.targets.map(function (t) {
+              return '<tr><td class="tabular-nums">' + escapeHtml(t.year) + '</td><td><strong>' + escapeHtml(t.name) + '</strong></td><td class="tabular-nums">' + escapeHtml(t.dates) + '</td></tr>';
+            }).join("") +
+            '</tbody></table></div>' +
+            '<div style="background: var(--bg-canvas); padding: 14px 16px; border: 1px solid var(--border-hairline); font-family: var(--font-mono); font-size: 13px; display: grid; gap: 4px;">' +
+            d.graphModel.map(function (m) { return '<div>' + escapeHtml(m) + '</div>'; }).join("") +
+            '</div></section>';
+        }
+
+        if (d.researchQuestions) {
+          html += '<section><h3 class="detail-block-title">핵심 연구 질문</h3>' +
+            '<div style="display: grid; gap: 8px;">' +
+            d.researchQuestions.map(function (rq) {
+              return '<div style="padding: 10px 14px; border: 1px solid var(--border-hairline); font-size: 13.5px;"><strong style="font-family: var(--font-mono); margin-right: 8px;">' + escapeHtml(rq.q) + '</strong>' + escapeHtml(rq.text) + '</div>';
+            }).join("") + '</div></section>';
+        }
+
+        if (d.boothComparison) {
+          html += '<section><h3 class="detail-block-title">주요 분석 결과 비교</h3>' +
+            '<div class="two-col-grid" style="margin-bottom: 16px;">' +
+              '<div class="data-table-wrap"><table class="data-table"><thead><tr><th>부스 주체 비교</th><th class="num">2025</th><th class="num">2026</th><th class="num">변화</th></tr></thead><tbody>' +
+              d.boothComparison.map(function (r) {
+                return '<tr><td>' + escapeHtml(r.metric) + '</td><td class="num">' + escapeHtml(r.y2025) + '</td><td class="num">' + escapeHtml(r.y2026) + '</td><td class="num"><strong>' + escapeHtml(r.diff) + '</strong></td></tr>';
+              }).join("") + '</tbody></table></div>' +
+              '<div class="data-table-wrap"><table class="data-table"><thead><tr><th>운영 기간별 주체</th><th class="num">2025</th><th class="num">2026</th></tr></thead><tbody>' +
+              d.durationDistribution.map(function (r) {
+                return '<tr><td>' + escapeHtml(r.duration) + '</td><td class="num">' + escapeHtml(r.y2025) + '</td><td class="num">' + escapeHtml(r.y2026) + '</td></tr>';
+              }).join("") + '</tbody></table></div>' +
+            '</div>' +
+            '<div style="font-size: 13.5px; color: var(--text-secondary); display: grid; gap: 8px;">' +
+              '<div><strong>2개년 연속 공연 학생참여주체 (7개):</strong> ' + escapeHtml(d.repeatPerformers.join(", ")) + '</div>' +
+              '<div><strong>2개년 연속 부스 운영 학생참여주체 (17개):</strong> ' + escapeHtml(d.repeatBooths.join(", ")) + '</div>' +
+            '</div></section>';
+        }
+
+        if (d.cypherQueries) {
+          html += '<section><h3 class="detail-block-title">주요 Cypher 분석 쿼리</h3>' +
+            d.cypherQueries.map(function (cq) {
+              return '<div class="cypher-item">' +
+                '<div class="cypher-item-head"><span>' + escapeHtml(cq.title) + '</span>' +
+                '<button type="button" class="btn btn-outline js-copy-btn" data-copy="' + escapeHtml(cq.code) + '" style="min-height: 30px; padding: 3px 10px; font-size: 12px;">쿼리 복사</button></div>' +
+                '<pre class="cypher-box"><code>' + escapeHtml(cq.code) + '</code></pre>' +
+              '</div>';
+            }).join("") + '</section>';
+        }
+
+        if (d.limitations) {
+          html += '<section><h3 class="detail-block-title">분석의 한계 및 의의</h3>' +
+            '<p style="margin: 0; font-size: 13.5px; color: var(--text-secondary); line-height: 1.65;">' + escapeHtml(d.limitations) + '</p></section>';
+        }
+
+        if (d.overview) {
+          html += '<section><h3 class="detail-block-title">아카이브 연계 설명</h3>' +
+            '<p style="margin: 0; font-size: 13.5px; color: var(--text-secondary); line-height: 1.65;">' + escapeHtml(d.overview) + '</p></section>';
+        }
+
+        // 하단 이동 액션
+        const actionBtns = [];
+        if (pr.hasGraphExplorer) {
+          actionBtns.push('<button type="button" id="modal-go-explore-btn" class="btn btn-primary">데이터 탐색기에서 그래프 탐색하기</button>');
+        }
+        (pr.links || []).forEach(function (lk) {
+          if (lk.url) {
+            actionBtns.push('<a href="' + escapeHtml(lk.url) + '" target="_blank" rel="noopener noreferrer" class="btn btn-outline">' + escapeHtml(lk.label) + '</a>');
+          }
+        });
+        if (actionBtns.length > 0) {
+          html += '<div style="display: flex; flex-wrap: wrap; gap: 10px; padding-top: 8px; border-top: 1px solid var(--border-hairline);">' + actionBtns.join("") + '</div>';
+        }
+
+        body.innerHTML = html;
+
+        const goExploreBtn = document.getElementById("modal-go-explore-btn");
+        if (goExploreBtn) {
+          goExploreBtn.addEventListener("click", function () {
+            closeProjectModal();
+            navigateTo("explore", true);
+          });
+        }
+
+        modalBackdrop.classList.add("is-open");
+        modalCloseBtn.focus();
+      }
+
+      function closeProjectModal() {
+        modalBackdrop.classList.remove("is-open");
+      }
+
+      modalCloseBtn.addEventListener("click", closeProjectModal);
+      modalBackdrop.addEventListener("click", function (e) {
+        if (e.target === modalBackdrop) closeProjectModal();
+      });
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && modalBackdrop.classList.contains("is-open")) {
+          closeProjectModal();
+        }
+      });
+
+      // 전역 위임 클릭 핸들러 (프로젝트 상세 오픈 & 복사)
+      document.addEventListener("click", function (e) {
+        const openBtn = e.target.closest(".js-open-project-btn");
+        if (openBtn) {
+          openProjectModal(openBtn.getAttribute("data-project-id"));
+          return;
+        }
+        const copyBtn = e.target.closest(".js-copy-btn");
+        if (copyBtn) {
+          const text = copyBtn.getAttribute("data-copy") || "";
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(function () {
+              showToast("클립보드에 복사되었습니다.");
+            }).catch(function () {
+              showToast("복사에 실패했습니다. 직접 선택해 복사해 주세요.");
+            });
+          } else {
+            showToast("클립보드 복사가 지원되지 않는 환경입니다.");
+          }
+        }
+      });
+
+      /* =======================================================================
+         [PAGE 03] Neo4j 인터랙티브 지식그래프 데이터 탐색기 (#explore)
+         ======================================================================= */
+      const NODE_COLORS = {
+        "축제": "#1F1F1F",
+        "일자": "#525866",
+        "연예인": "#A14E22",
+        "학생참여주체": "#1D635B",
+        "조직": "#28518A"
+      };
+
+      const EDGE_COLORS = {
+        "HAS_DAY": "#8C8C8C",
+        "PERFORMED_IN": "#B86B43",
+        "OPERATED_BOOTH_IN": "#4B7888"
+      };
+
+      const NODE_RADII = {
+        "축제": 22,
+        "일자": 14,
+        "연예인": 9,
+        "학생참여주체": 8,
+        "조직": 9
+      };
+
+      const graphState = {
+        search: "",
+        nodeType: "전체",
+        relType: "전체",
+        preset: "all",
+        selectedNodeId: null,
+        showAllLabels: false,
+        zoom: 1,
+        panX: 0,
+        panY: 0,
+        positions: {}, // nodeId -> { x, y }
+        adj: {},       // nodeId -> Array<{ rel, neighborId, direction }>
+        nodeYears: {}  // nodeId -> Set<2025 | 2026>
+      };
+
+      function buildGraphTopologyAndLayout() {
+        const nodes = GRAPH_STORE.nodes;
+        const rels = GRAPH_STORE.relationships;
+
+        // 인접 리스트 구성
+        nodes.forEach(function (n) {
+          graphState.adj[n.id] = [];
+          graphState.nodeYears[n.id] = new Set();
+        });
+
+        rels.forEach(function (r) {
+          if (graphState.adj[r.start]) {
+            graphState.adj[r.start].push({ rel: r, neighborId: r.end, direction: "outgoing" });
+          }
+          if (graphState.adj[r.end]) {
+            graphState.adj[r.end].push({ rel: r, neighborId: r.start, direction: "incoming" });
+          }
+        });
+
+        // 각 노드의 참여 연도 계산 (축제 -> HAS_DAY -> 일자 <- 참여주체)
+        const dayYearMap = {};
+        rels.forEach(function (r) {
+          if (r.label === "HAS_DAY") {
+            const fest = GRAPH_STORE.nodeMap.get(r.start);
+            if (fest && fest.properties && fest.properties.year) {
+              dayYearMap[r.end] = Number(fest.properties.year);
+              graphState.nodeYears[fest.id].add(Number(fest.properties.year));
+              graphState.nodeYears[r.end].add(Number(fest.properties.year));
+            }
+          }
+        });
+
+        rels.forEach(function (r) {
+          if (r.label !== "HAS_DAY" && dayYearMap[r.end]) {
+            graphState.nodeYears[r.start].add(dayYearMap[r.end]);
+          }
+        });
+
+        // 2개년 구조적 방사-클러스터 레이아웃 계산 (1400 x 920 논리 좌표)
+        const pos = {};
+        const fest2025 = nodes.find(function (n) { return n.properties.id === "FEST2025"; });
+        const fest2026 = nodes.find(function (n) { return n.properties.id === "FEST2026"; });
+
+        if (fest2025) pos[fest2025.id] = { x: 465, y: 460 };
+        if (fest2026) pos[fest2026.id] = { x: 935, y: 460 };
+
+        const dayCoords = {
+          "DAY001": { x: 495, y: 270 },
+          "DAY002": { x: 505, y: 460 },
+          "DAY003": { x: 495, y: 650 },
+          "DAY004": { x: 905, y: 270 },
+          "DAY005": { x: 895, y: 460 },
+          "DAY006": { x: 905, y: 650 }
+        };
+
+        nodes.forEach(function (n) {
+          if (n.labels[0] === "일자" && dayCoords[n.properties.id]) {
+            pos[n.id] = { x: dayCoords[n.properties.id].x, y: dayCoords[n.properties.id].y };
+          }
+        });
+
+        // 참여 주체 분류: 2025 전용 / 2개년 연속 / 2026 전용
+        const groups = {
+          only2025_artist: [],
+          only2025_student: [],
+          only2025_org: [],
+          only2026_artist: [],
+          only2026_student: [],
+          only2026_org: [],
+          both_all: []
+        };
+
+        nodes.forEach(function (n) {
+          const type = n.labels[0];
+          if (type === "축제" || type === "일자") return;
+          const yrs = graphState.nodeYears[n.id];
+          const has25 = yrs.has(2025);
+          const has26 = yrs.has(2026);
+          if (has25 && has26) {
+            groups.both_all.push(n);
+          } else if (has25) {
+            if (type === "연예인") groups.only2025_artist.push(n);
+            else if (type === "조직") groups.only2025_org.push(n);
+            else groups.only2025_student.push(n);
+          } else {
+            if (type === "연예인") groups.only2026_artist.push(n);
+            else if (type === "조직") groups.only2026_org.push(n);
+            else groups.only2026_student.push(n);
+          }
+        });
+
+        // 중앙 브리지(2개년 연속 참여 주체) 배치: 상단 연예인 -> 중단 공연학생 -> 하단 부스학생
+        groups.both_all.sort(function (a, b) {
+          const rank = function (n) {
+            if (n.labels[0] === "연예인") return 0;
+            if (n.properties.participationType === "공연") return 1;
+            return 2;
+          };
+          return rank(a) - rank(b);
+        });
+
+        const totalBridge = groups.both_all.length;
+        groups.both_all.forEach(function (n, idx) {
+          const t = totalBridge > 1 ? idx / (totalBridge - 1) : 0.5;
+          const colOffset = (idx % 2 === 0 ? -36 : 36);
+          pos[n.id] = {
+            x: 700 + colOffset,
+            y: 115 + t * 690
+          };
+        });
+
+        function placeArc(list, cx, cy, rMin, rMax, angleStart, angleEnd) {
+          const count = list.length;
+          if (count === 0) return;
+          list.forEach(function (n, i) {
+            const ring = count > 16 ? (i % 2) : 0;
+            const radius = rMin + ring * (rMax - rMin);
+            const t = count > 1 ? i / (count - 1) : 0.5;
+            const theta = angleStart + t * (angleEnd - angleStart);
+            pos[n.id] = {
+              x: cx + Math.cos(theta) * radius,
+              y: cy + Math.sin(theta) * radius
+            };
+          });
+        }
+
+        // 2025 좌측 방사형 섹터 (π/2 ~ 3π/2 영역)
+        placeArc(groups.only2025_artist, 430, 460, 270, 340, Math.PI * 1.14, Math.PI * 1.44);
+        placeArc(groups.only2025_student, 430, 460, 260, 355, Math.PI * 0.78, Math.PI * 1.11);
+        placeArc(groups.only2025_org, 430, 460, 265, 340, Math.PI * 0.54, Math.PI * 0.75);
+
+        // 2026 우측 방사형 섹터 (-π/2 ~ π/2 영역)
+        placeArc(groups.only2026_artist, 970, 460, 270, 340, -Math.PI * 0.44, -Math.PI * 0.14);
+        placeArc(groups.only2026_student, 970, 460, 260, 355, -Math.PI * 0.11, Math.PI * 0.22);
+        placeArc(groups.only2026_org, 970, 460, 265, 340, Math.PI * 0.25, Math.PI * 0.46);
+
+        // 겹침 방지를 위한 가벼운 결정론적 척력 정제 (축제/일자 노드 제외)
+        for (let iter = 0; iter < 36; iter++) {
+          for (let i = 0; i < nodes.length; i++) {
+            const a = nodes[i];
+            if (a.labels[0] === "축제" || a.labels[0] === "일자") continue;
+            for (let j = i + 1; j < nodes.length; j++) {
+              const b = nodes[j];
+              const pa = pos[a.id];
+              const pb = pos[b.id];
+              const dx = pb.x - pa.x;
+              const dy = pb.y - pa.y;
+              const dist = Math.hypot(dx, dy) || 0.1;
+              const minDist = 30;
+              if (dist < minDist) {
+                const push = (minDist - dist) * 0.42;
+                const ux = dx / dist;
+                const uy = dy / dist;
+                pa.x -= ux * push;
+                pa.y -= uy * push;
+                if (b.labels[0] !== "축제" && b.labels[0] !== "일자") {
+                  pb.x += ux * push;
+                  pb.y += uy * push;
+                }
+              }
+            }
+          }
+        }
+
+        graphState.positions = pos;
+      }
+
+      function renderExplorerStatsAndFilters() {
+        const counts = { "축제": 0, "일자": 0, "연예인": 0, "학생참여주체": 0, "조직": 0 };
+        GRAPH_STORE.nodes.forEach(function (n) {
+          const lbl = n.labels[0];
+          if (counts[lbl] !== undefined) counts[lbl]++;
+        });
+
+        const relCounts = { "HAS_DAY": 0, "PERFORMED_IN": 0, "OPERATED_BOOTH_IN": 0 };
+        GRAPH_STORE.relationships.forEach(function (r) {
+          if (relCounts[r.label] !== undefined) relCounts[r.label]++;
+        });
+
+        // 상단 7칸 통계 스트립
+        const tiles = [
+          { num: GRAPH_STORE.nodes.length, label: "전체 노드", primary: true },
+          { num: GRAPH_STORE.relationships.length, label: "전체 관계", primary: true },
+          { num: counts["축제"], label: "축제", color: NODE_COLORS["축제"] },
+          { num: counts["일자"], label: "일자", color: NODE_COLORS["일자"] },
+          { num: counts["연예인"], label: "연예인", color: NODE_COLORS["연예인"] },
+          { num: counts["학생참여주체"], label: "학생참여주체", color: NODE_COLORS["학생참여주체"] },
+          { num: counts["조직"], label: "조직", color: NODE_COLORS["조직"] }
+        ];
+
+        document.getElementById("explorer-stats-strip").innerHTML = tiles.map(function (t) {
+          const cls = t.primary ? "stat-tile is-primary dark-surface" : "stat-tile";
+          const sw = t.color ? '<span class="swatch-sq" style="background:' + t.color + ';"></span>' : '';
+          return '<div class="' + cls + '">' +
+            '<span class="stat-tile-num tabular-nums">' + escapeHtml(String(t.num)) + '</span>' +
+            '<span class="stat-tile-label">' + sw + escapeHtml(t.label) + '</span>' +
+          '</div>';
+        }).join("");
+
+        // 노드 유형 필터 버튼
+        const nodeTypes = ["전체", "축제", "일자", "연예인", "학생참여주체", "조직"];
+        const nodeWrap = document.getElementById("graph-node-type-filters");
+        nodeWrap.innerHTML = '<span class="explorer-group-label">노드 유형</span>' +
+          nodeTypes.map(function (nt) {
+            const active = graphState.nodeType === nt ? " is-active" : "";
+            const cnt = nt === "전체" ? GRAPH_STORE.nodes.length : counts[nt];
+            return '<button type="button" class="seg-btn' + active + '" data-node-type="' + escapeHtml(nt) + '">' +
+              escapeHtml(nt) + ' (' + cnt + ')</button>';
+          }).join("");
+
+        // 관계 유형 필터 버튼
+        const relTypes = [
+          { key: "전체", label: "전체 (" + GRAPH_STORE.relationships.length + ")" },
+          { key: "HAS_DAY", label: "HAS_DAY (" + relCounts["HAS_DAY"] + ")" },
+          { key: "PERFORMED_IN", label: "PERFORMED_IN (" + relCounts["PERFORMED_IN"] + ")" },
+          { key: "OPERATED_BOOTH_IN", label: "OPERATED_BOOTH_IN (" + relCounts["OPERATED_BOOTH_IN"] + ")" }
+        ];
+        const relWrap = document.getElementById("graph-rel-type-filters");
+        relWrap.innerHTML = '<span class="explorer-group-label">관계 유형</span>' +
+          relTypes.map(function (rt) {
+            const active = graphState.relType === rt.key ? " is-active" : "";
+            return '<button type="button" class="seg-btn' + active + '" data-rel-type="' + escapeHtml(rt.key) + '">' +
+              escapeHtml(rt.label) + '</button>';
+          }).join("");
+      }
+
+      function computeFilteredGraph() {
+        const q = normalizeText(graphState.search);
+
+        // 1차: 검색/유형/프리셋으로 노드 후보 판별
+        const matchedNodeIds = new Set();
+        GRAPH_STORE.nodes.forEach(function (n) {
+          const type = n.labels[0];
+          const yrs = graphState.nodeYears[n.id];
+
+          if (graphState.preset === "2025" && !yrs.has(2025)) return;
+          if (graphState.preset === "2026" && !yrs.has(2026)) return;
+          if (graphState.preset === "repeat") {
+            if (type !== "축제" && type !== "일자" && !(yrs.has(2025) && yrs.has(2026))) return;
+          }
+
+          if (graphState.nodeType !== "전체" && type !== graphState.nodeType) return;
+
+          if (q) {
+            const propsText = Object.values(n.properties || {}).join(" ").toLowerCase();
+            if (!propsText.includes(q)) return;
+          }
+
+          matchedNodeIds.add(n.id);
+        });
+
+        // 2차: 관계 필터 적용
+        const visibleEdges = [];
+        const connectedToVisibleEdge = new Set();
+
+        GRAPH_STORE.relationships.forEach(function (r) {
+          if (graphState.relType !== "전체" && r.label !== graphState.relType) return;
+          if (matchedNodeIds.has(r.start) && matchedNodeIds.has(r.end)) {
+            visibleEdges.push(r);
+            connectedToVisibleEdge.add(r.start);
+            connectedToVisibleEdge.add(r.end);
+          } else if (graphState.nodeType !== "전체" && !q) {
+            // 특정 노드 유형만 선택한 경우에도 직접 연결된 맥락 엣지는 표시하지 않거나,
+            // 단일 유형 노드가 깔끔히 보이도록 matchedNodeIds만 유지
+          }
+        });
+
+        // 관계 유형 필터가 '전체'가 아닐 때는 해당 관계에 참여하는 노드만 남겨 가독성 향상
+        let visibleNodeIds = matchedNodeIds;
+        if (graphState.relType !== "전체") {
+          visibleNodeIds = new Set();
+          matchedNodeIds.forEach(function (id) {
+            if (connectedToVisibleEdge.has(id)) visibleNodeIds.add(id);
+          });
+        }
+
+        const visibleNodes = GRAPH_STORE.nodes.filter(function (n) {
+          return visibleNodeIds.has(n.id);
+        });
+
+        return { nodes: visibleNodes, edges: visibleEdges, nodeIds: visibleNodeIds };
+      }
+
+      function renderGraphElements() {
+        const filtered = computeFilteredGraph();
+        const edgesLayer = document.getElementById("graph-edges-layer");
+        const nodesLayer = document.getElementById("graph-nodes-layer");
+        const svgNS = "http://www.w3.org/2000/svg";
+
+        edgesLayer.innerHTML = "";
+        nodesLayer.innerHTML = "";
+
+        const selectedId = graphState.selectedNodeId;
+        const neighborSet = new Set();
+        const highlightedEdgeIds = new Set();
+
+        if (selectedId && filtered.nodeIds.has(selectedId)) {
+          filtered.edges.forEach(function (e) {
+            if (e.start === selectedId || e.end === selectedId) {
+              highlightedEdgeIds.add(e.id);
+              neighborSet.add(e.start === selectedId ? e.end : e.start);
+            }
+          });
+        } else if (selectedId && !filtered.nodeIds.has(selectedId)) {
+          graphState.selectedNodeId = null;
+        }
+
+        // 엣지 그리기
+        const edgeFrag = document.createDocumentFragment();
+        filtered.edges.forEach(function (e) {
+          const p1 = graphState.positions[e.start];
+          const p2 = graphState.positions[e.end];
+          if (!p1 || !p2) return;
+
+          const line = document.createElementNS(svgNS, "line");
+          line.setAttribute("x1", p1.x.toFixed(1));
+          line.setAttribute("y1", p1.y.toFixed(1));
+          line.setAttribute("x2", p2.x.toFixed(1));
+          line.setAttribute("y2", p2.y.toFixed(1));
+          line.setAttribute("stroke", EDGE_COLORS[e.label] || "#999999");
+          line.setAttribute("stroke-width", e.label === "HAS_DAY" ? "2" : "1.1");
+          line.setAttribute("data-edge-id", e.id);
+          line.setAttribute("data-start", e.start);
+          line.setAttribute("data-end", e.end);
+
+          let cls = "graph-edge";
+          if (graphState.selectedNodeId) {
+            cls += highlightedEdgeIds.has(e.id) ? " is-highlighted" : " is-dimmed";
+          }
+          line.setAttribute("class", cls);
+          edgeFrag.appendChild(line);
+        });
+        edgesLayer.appendChild(edgeFrag);
+
+        // 노드 그리기
+        const nodeFrag = document.createDocumentFragment();
+        filtered.nodes.forEach(function (n) {
+          const p = graphState.positions[n.id];
+          if (!p) return;
+          const type = n.labels[0];
+          const color = NODE_COLORS[type] || "#444444";
+          const radius = NODE_RADII[type] || 8;
+          const isSelected = graphState.selectedNodeId === n.id;
+          const isNeighbor = neighborSet.has(n.id);
+          const isMajor = type === "축제" || type === "일자";
+          const isBridge = graphState.nodeYears[n.id].has(2025) && graphState.nodeYears[n.id].has(2026);
+
+          const g = document.createElementNS(svgNS, "g");
+          g.setAttribute("transform", "translate(" + p.x.toFixed(1) + "," + p.y.toFixed(1) + ")");
+          g.setAttribute("data-node-id", n.id);
+          g.setAttribute("tabindex", "0");
+          g.setAttribute("role", "button");
+          g.setAttribute("aria-label", type + " " + (n.properties.name || ""));
+
+          let cls = "graph-node";
+          if (graphState.selectedNodeId) {
+            if (isSelected) cls += " is-selected";
+            else if (isNeighbor) cls += " is-neighbor";
+            else cls += " is-dimmed";
+          }
+          g.setAttribute("class", cls);
+
+          if (type === "축제") {
+            const rect = document.createElementNS(svgNS, "rect");
+            rect.setAttribute("x", String(-radius));
+            rect.setAttribute("y", String(-radius));
+            rect.setAttribute("width", String(radius * 2));
+            rect.setAttribute("height", String(radius * 2));
+            rect.setAttribute("rx", "3");
+            rect.setAttribute("fill", color);
+            rect.setAttribute("stroke", "#FFFFFF");
+            rect.setAttribute("stroke-width", "2");
+            g.appendChild(rect);
+          } else {
+            const circle = document.createElementNS(svgNS, "circle");
+            circle.setAttribute("r", String(radius));
+            circle.setAttribute("fill", color);
+            circle.setAttribute("stroke", "#FFFFFF");
+            circle.setAttribute("stroke-width", isMajor ? "2" : "1.4");
+            g.appendChild(circle);
+          }
+
+          // 라벨 표시 규칙 (주요 노드, 선택/이웃, 브리지 또는 전체 라벨 모드)
+          const showLabel =
+            graphState.showAllLabels ||
+            isMajor ||
+            isSelected ||
+            isNeighbor ||
+            (graphState.preset === "repeat" && isBridge) ||
+            (graphState.search.trim().length > 0 && filtered.nodes.length <= 40) ||
+            (graphState.zoom >= 1.55);
+
+          if (showLabel) {
+            const text = document.createElementNS(svgNS, "text");
+            text.setAttribute("y", String(radius + 13));
+            text.setAttribute("class", "graph-node-label" + (isMajor ? " is-major" : ""));
+            const rawName = n.properties.name || n.properties.id || "";
+            text.textContent = rawName.length > 18 ? rawName.slice(0, 17) + "…" : rawName;
+            g.appendChild(text);
+          }
+
+          nodeFrag.appendChild(g);
+        });
+        nodesLayer.appendChild(nodeFrag);
+
+        document.getElementById("graph-status-text").textContent =
+          "표시 중: " + filtered.nodes.length + "개 노드 · " + filtered.edges.length + "개 관계";
+
+        renderInspectorPanel(filtered);
+      }
+
+      function applyGraphTransform() {
+        const vp = document.getElementById("graph-viewport");
+        vp.setAttribute("transform", "translate(" + graphState.panX.toFixed(1) + "," + graphState.panY.toFixed(1) + ") scale(" + graphState.zoom.toFixed(3) + ")");
+      }
+
+      function fitGraphToViewport() {
+        const wrap = document.getElementById("graph-viewport-wrap");
+        const rect = wrap.getBoundingClientRect();
+        const w = rect.width || 800;
+        const h = rect.height || 560;
+        const contentW = 1400;
+        const contentH = 920;
+        const scale = Math.min(w / contentW, h / contentH) * 0.94;
+        graphState.zoom = Math.max(0.35, Math.min(scale, 1.8));
+        graphState.panX = (w - contentW * graphState.zoom) / 2;
+        graphState.panY = (h - contentH * graphState.zoom) / 2;
+        applyGraphTransform();
+      }
+
+      function focusNodeInGraph(nodeId) {
+        const p = graphState.positions[nodeId];
+        if (!p) return;
+        const wrap = document.getElementById("graph-viewport-wrap");
+        const rect = wrap.getBoundingClientRect();
+        const w = rect.width || 800;
+        const h = rect.height || 560;
+        if (graphState.zoom < 1.15) graphState.zoom = 1.2;
+        graphState.panX = w / 2 - p.x * graphState.zoom;
+        graphState.panY = h / 2 - p.y * graphState.zoom;
+        applyGraphTransform();
+      }
+
+      function renderInspectorPanel(filtered) {
+        const body = document.getElementById("inspector-body");
+        const clearBtn = document.getElementById("inspector-clear-btn");
+
+        if (!graphState.selectedNodeId) {
+          clearBtn.style.display = "none";
+
+          const listNodes = filtered.nodes.slice().sort(function (a, b) {
+            const order = { "축제": 0, "일자": 1, "연예인": 2, "학생참여주체": 3, "조직": 4 };
+            return (order[a.labels[0]] - order[b.labels[0]]) || String(a.properties.name).localeCompare(String(b.properties.name), "ko");
+          });
+
+          const listHtml = listNodes.slice(0, 60).map(function (n) {
+            const type = n.labels[0];
+            const color = NODE_COLORS[type] || "#444";
+            return '<button type="button" class="neighbor-btn js-select-graph-node" data-node-id="' + escapeHtml(n.id) + '">' +
+              '<span style="display: inline-flex; align-items: center; gap: 8px; min-width: 0;">' +
+                '<span class="swatch-sq" style="background:' + color + ';"></span>' +
+                '<span style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">' + escapeHtml(n.properties.name) + '</span>' +
+              '</span>' +
+              '<span class="neighbor-rel-tag">' + escapeHtml(type) + '</span>' +
+            '</button>';
+          }).join("");
+
+          body.innerHTML =
+            '<div style="font-size: 13.5px; color: var(--text-secondary); line-height: 1.6;">' +
+              '그래프의 노드를 클릭하거나 아래 목록에서 항목을 선택하면 속성, 연결된 관계, 참여 일자를 확인할 수 있습니다.' +
+            '</div>' +
+            '<div>' +
+              '<div style="font-size: 12px; font-weight: 700; color: var(--text-muted); margin-bottom: 8px;">표시 중인 노드 목록 (' + listNodes.length + '건 중 상위 ' + Math.min(listNodes.length, 60) + '건)</div>' +
+              '<div class="quick-search-list">' + (listHtml || '<div style="font-size: 13px; color: var(--text-muted);">일치하는 노드가 없습니다.</div>') + '</div>' +
+            '</div>' +
+            '<div style="padding-top: 12px; border-top: 1px solid var(--border-hairline);">' +
+              '<button type="button" class="btn btn-outline js-open-project-btn" data-project-id="' + escapeHtml(PORTFOLIO_DATA.graphData.sourceProjectId) + '" style="width: 100%;">석탑대동제 지식그래프 프로젝트 상세</button>' +
+            '</div>';
+          return;
+        }
+
+        const node = GRAPH_STORE.nodeMap.get(graphState.selectedNodeId);
+        if (!node) return;
+        clearBtn.style.display = "inline-flex";
+
+        const type = node.labels[0];
+        const color = NODE_COLORS[type] || "#444";
+        const props = node.properties || {};
+
+        const propLabelMap = {
+          id: "식별 ID",
+          name: "이름",
+          class: "노드 유형",
+          year: "개최 연도",
+          genre: "장르",
+          orgType: "소속 유형",
+          participationType: "참여 유형",
+          industry: "산업군"
+        };
+
+        const propRows = Object.keys(props).map(function (k) {
+          return '<tr><th>' + escapeHtml(propLabelMap[k] || k) + '</th><td>' + escapeHtml(String(props[k])) + '</td></tr>';
+        }).join("");
+
+        const years = Array.from(graphState.nodeYears[node.id] || []).sort();
+        const yearRow = years.length > 0
+          ? '<tr><th>참여 축제 연도</th><td class="tabular-nums">' + escapeHtml(years.join(", ")) + (years.length === 2 ? " (2개년 연속)" : "") + '</td></tr>'
+          : "";
+
+        const connections = (graphState.adj[node.id] || []).filter(function (c) {
+          return graphState.relType === "전체" || c.rel.label === graphState.relType;
+        });
+
+        const connHtml = connections.map(function (c) {
+          const nb = GRAPH_STORE.nodeMap.get(c.neighborId);
+          if (!nb) return "";
+          const nbType = nb.labels[0];
+          const nbColor = NODE_COLORS[nbType] || "#444";
+          const dirLabel = c.direction === "outgoing" ? "→ " + c.rel.label : "← " + c.rel.label;
+          return '<li><button type="button" class="neighbor-btn js-select-graph-node" data-node-id="' + escapeHtml(nb.id) + '">' +
+            '<span style="display: inline-flex; align-items: center; gap: 8px; min-width: 0;">' +
+              '<span class="swatch-sq" style="background:' + nbColor + ';"></span>' +
+              '<span style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">' + escapeHtml(nb.properties.name) + '</span>' +
+            '</span>' +
+            '<span class="neighbor-rel-tag">' + escapeHtml(dirLabel) + '</span>' +
+          '</button></li>';
+        }).join("");
+
+        body.innerHTML =
+          '<div>' +
+            '<div style="display: flex; align-items: center; gap: 8px; margin-bottom: 6px;">' +
+              '<span class="swatch-sq" style="background:' + color + '; width: 12px; height: 12px;"></span>' +
+              '<span style="font-size: 12.5px; font-weight: 700; color: var(--text-muted);">' + escapeHtml(type) + '</span>' +
+            '</div>' +
+            '<h3 style="margin: 0; font-size: 19px; font-weight: 700; color: var(--text-primary); word-break: break-word;">' + escapeHtml(props.name || node.id) + '</h3>' +
+          '</div>' +
+          '<div>' +
+            '<div style="font-size: 12px; font-weight: 700; color: var(--text-muted); margin-bottom: 6px;">노드 속성</div>' +
+            '<table class="inspector-prop-table"><tbody>' + propRows + yearRow + '</tbody></table>' +
+          '</div>' +
+          '<div>' +
+            '<div style="font-size: 12px; font-weight: 700; color: var(--text-muted); margin-bottom: 8px;">연결된 노드 및 관계 (' + connections.length + '건)</div>' +
+            '<ul class="neighbor-list">' + (connHtml || '<li style="font-size: 13px; color: var(--text-muted);">표시할 연결 관계가 없습니다.</li>') + '</ul>' +
+          '</div>' +
+          '<div style="padding-top: 12px; border-top: 1px solid var(--border-hairline);">' +
+            '<button type="button" class="btn btn-primary js-open-project-btn" data-project-id="' + escapeHtml(PORTFOLIO_DATA.graphData.sourceProjectId) + '" style="width: 100%;">연결된 프로젝트 상세로 이동</button>' +
+          '</div>';
+      }
+
+      function initGraphExplorer() {
+        buildGraphTopologyAndLayout();
+        renderExplorerStatsAndFilters();
+        renderGraphElements();
+        fitGraphToViewport();
+
+        // 검색 입력
+        document.getElementById("graph-search-input").addEventListener("input", function (e) {
+          graphState.search = e.target.value;
+          renderGraphElements();
+        });
+
+        // 분석 프리셋 버튼
+        document.querySelectorAll("[data-preset]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            graphState.preset = btn.getAttribute("data-preset");
+            document.querySelectorAll("[data-preset]").forEach(function (b) {
+              b.classList.toggle("is-active", b === btn);
+            });
+            renderGraphElements();
+          });
+        });
+
+        // 노드 유형 필터
+        document.getElementById("graph-node-type-filters").addEventListener("click", function (e) {
+          const btn = e.target.closest("button[data-node-type]");
+          if (!btn) return;
+          graphState.nodeType = btn.getAttribute("data-node-type");
+          this.querySelectorAll(".seg-btn").forEach(function (b) { b.classList.toggle("is-active", b === btn); });
+          renderGraphElements();
+        });
+
+        // 관계 유형 필터
+        document.getElementById("graph-rel-type-filters").addEventListener("click", function (e) {
+          const btn = e.target.closest("button[data-rel-type]");
+          if (!btn) return;
+          graphState.relType = btn.getAttribute("data-rel-type");
+          this.querySelectorAll(".seg-btn").forEach(function (b) { b.classList.toggle("is-active", b === btn); });
+          renderGraphElements();
+        });
+
+        // 확대/축소/맞춤/초기화/라벨 토글
+        document.getElementById("graph-toggle-labels-btn").addEventListener("click", function () {
+          graphState.showAllLabels = !graphState.showAllLabels;
+          this.classList.toggle("is-active", graphState.showAllLabels);
+          this.setAttribute("aria-pressed", String(graphState.showAllLabels));
+          renderGraphElements();
+        });
+
+        function zoomBy(factor) {
+          const wrap = document.getElementById("graph-viewport-wrap");
+          const rect = wrap.getBoundingClientRect();
+          const cx = (rect.width || 800) / 2;
+          const cy = (rect.height || 560) / 2;
+          const nextZoom = Math.max(0.28, Math.min(3.5, graphState.zoom * factor));
+          const ratio = nextZoom / graphState.zoom;
+          graphState.panX = cx - (cx - graphState.panX) * ratio;
+          graphState.panY = cy - (cy - graphState.panY) * ratio;
+          graphState.zoom = nextZoom;
+          applyGraphTransform();
+          renderGraphElements();
+        }
+
+        document.getElementById("graph-zoom-in-btn").addEventListener("click", function () { zoomBy(1.25); });
+        document.getElementById("graph-zoom-out-btn").addEventListener("click", function () { zoomBy(0.8); });
+        document.getElementById("graph-fit-btn").addEventListener("click", function () { fitGraphToViewport(); });
+
+        document.getElementById("graph-reset-btn").addEventListener("click", function () {
+          graphState.search = "";
+          graphState.nodeType = "전체";
+          graphState.relType = "전체";
+          graphState.preset = "all";
+          graphState.selectedNodeId = null;
+          graphState.showAllLabels = false;
+          document.getElementById("graph-search-input").value = "";
+          document.getElementById("graph-toggle-labels-btn").classList.remove("is-active");
+          document.getElementById("graph-toggle-labels-btn").setAttribute("aria-pressed", "false");
+          document.querySelectorAll("[data-preset]").forEach(function (b) {
+            b.classList.toggle("is-active", b.getAttribute("data-preset") === "all");
+          });
+          document.querySelectorAll("#graph-node-type-filters .seg-btn").forEach(function (b) {
+            b.classList.toggle("is-active", b.getAttribute("data-node-type") === "전체");
+          });
+          document.querySelectorAll("#graph-rel-type-filters .seg-btn").forEach(function (b) {
+            b.classList.toggle("is-active", b.getAttribute("data-rel-type") === "전체");
+          });
+          buildGraphTopologyAndLayout();
+          fitGraphToViewport();
+          renderGraphElements();
+        });
+
+        document.getElementById("inspector-clear-btn").addEventListener("click", function () {
+          graphState.selectedNodeId = null;
+          renderGraphElements();
+        });
+
+        document.getElementById("explore-open-project-btn").addEventListener("click", function () {
+          openProjectModal(PORTFOLIO_DATA.graphData.sourceProjectId);
+        });
+
+        // 인스펙터 목록에서 노드 클릭 시 선택 및 화면 포커스
+        document.getElementById("inspector-body").addEventListener("click", function (e) {
+          const btn = e.target.closest(".js-select-graph-node");
+          if (!btn) return;
+          const id = btn.getAttribute("data-node-id");
+          graphState.selectedNodeId = id;
+          focusNodeInGraph(id);
+          renderGraphElements();
+        });
+
+        // 캔버스 인터랙션: 패닝, 노드 드래그, 노드 클릭 선택, 휠 줌, 호버 툴팁
+        const wrap = document.getElementById("graph-viewport-wrap");
+        const svg = document.getElementById("graph-svg");
+        const tooltip = document.getElementById("graph-tooltip");
+
+        let pointerMode = null; // 'pan' | 'drag-node'
+        let dragNodeId = null;
+        let startX = 0;
+        let startY = 0;
+        let startPanX = 0;
+        let startPanY = 0;
+        let movedDist = 0;
+
+        wrap.addEventListener("pointerdown", function (e) {
+          if (e.button !== 0 && e.pointerType === "mouse") return;
+          const nodeEl = e.target.closest(".graph-node");
+          startX = e.clientX;
+          startY = e.clientY;
+          movedDist = 0;
+
+          if (nodeEl) {
+            pointerMode = "drag-node";
+            dragNodeId = nodeEl.getAttribute("data-node-id");
+          } else {
+            pointerMode = "pan";
+            startPanX = graphState.panX;
+            startPanY = graphState.panY;
+            wrap.classList.add("is-panning");
+          }
+          wrap.setPointerCapture(e.pointerId);
+        });
+
+        wrap.addEventListener("pointermove", function (e) {
+          if (pointerMode === "pan") {
+            const dx = e.clientX - startX;
+            const dy = e.clientY - startY;
+            movedDist = Math.hypot(dx, dy);
+            graphState.panX = startPanX + dx;
+            graphState.panY = startPanY + dy;
+            applyGraphTransform();
+            return;
+          }
+
+          if (pointerMode === "drag-node" && dragNodeId) {
+            const dx = (e.clientX - startX) / graphState.zoom;
+            const dy = (e.clientY - startY) / graphState.zoom;
+            movedDist = Math.hypot(e.clientX - startX, e.clientY - startY);
+            if (movedDist > 3) {
+              const p = graphState.positions[dragNodeId];
+              p.x += dx;
+              p.y += dy;
+              startX = e.clientX;
+              startY = e.clientY;
+              const nodeEl = svg.querySelector('.graph-node[data-node-id="' + dragNodeId + '"]');
+              if (nodeEl) {
+                nodeEl.setAttribute("transform", "translate(" + p.x.toFixed(1) + "," + p.y.toFixed(1) + ")");
+              }
+              svg.querySelectorAll('.graph-edge[data-start="' + dragNodeId + '"]').forEach(function (edgeEl) {
+                edgeEl.setAttribute("x1", p.x.toFixed(1));
+                edgeEl.setAttribute("y1", p.y.toFixed(1));
+              });
+              svg.querySelectorAll('.graph-edge[data-end="' + dragNodeId + '"]').forEach(function (edgeEl) {
+                edgeEl.setAttribute("x2", p.x.toFixed(1));
+                edgeEl.setAttribute("y2", p.y.toFixed(1));
+              });
+            }
+            return;
+          }
+
+          // 호버 툴팁
+          const hoverNode = e.target.closest(".graph-node");
+          if (hoverNode) {
+            const id = hoverNode.getAttribute("data-node-id");
+            const node = GRAPH_STORE.nodeMap.get(id);
+            if (node) {
+              const rect = wrap.getBoundingClientRect();
+              const props = node.properties || {};
+              const detail = props.genre || props.orgType || props.industry || (props.year ? props.year + "년" : "");
+              tooltip.innerHTML =
+                '<strong>' + escapeHtml(props.name || id) + '</strong><br>' +
+                '<span style="color: #C7C7C7;">' + escapeHtml(node.labels[0]) + (detail ? ' · ' + escapeHtml(detail) : '') + '</span>';
+              tooltip.style.display = "block";
+              tooltip.style.left = Math.min(rect.width - 220, Math.max(10, e.clientX - rect.left + 14)) + "px";
+              tooltip.style.top = Math.max(10, e.clientY - rect.top - 14) + "px";
+            }
+          } else {
+            tooltip.style.display = "none";
+          }
+        });
+
+        function finishPointer(e) {
+          if (!pointerMode) return;
+          if (pointerMode === "drag-node" && movedDist <= 5 && dragNodeId) {
+            graphState.selectedNodeId = graphState.selectedNodeId === dragNodeId ? null : dragNodeId;
+            renderGraphElements();
+          } else if (pointerMode === "pan" && movedDist <= 4 && !e.target.closest(".graph-node")) {
+            if (graphState.selectedNodeId) {
+              graphState.selectedNodeId = null;
+              renderGraphElements();
+            }
+          }
+          pointerMode = null;
+          dragNodeId = null;
+          wrap.classList.remove("is-panning");
+        }
+
+        wrap.addEventListener("pointerup", finishPointer);
+        wrap.addEventListener("pointercancel", finishPointer);
+        wrap.addEventListener("pointerleave", function () { tooltip.style.display = "none"; });
+
+        // 키보드 Enter/Space로 노드 선택 지원
+        svg.addEventListener("keydown", function (e) {
+          if (e.key === "Enter" || e.key === " ") {
+            const nodeEl = e.target.closest(".graph-node");
+            if (nodeEl) {
+              e.preventDefault();
+              const id = nodeEl.getAttribute("data-node-id");
+              graphState.selectedNodeId = graphState.selectedNodeId === id ? null : id;
+              renderGraphElements();
+            }
+          }
+        });
+
+        // 마우스 휠 확대/축소
+        wrap.addEventListener("wheel", function (e) {
+          e.preventDefault();
+          const rect = wrap.getBoundingClientRect();
+          const mx = e.clientX - rect.left;
+          const my = e.clientY - rect.top;
+          const factor = e.deltaY < 0 ? 1.14 : 0.88;
+          const nextZoom = Math.max(0.28, Math.min(3.5, graphState.zoom * factor));
+          const ratio = nextZoom / graphState.zoom;
+          graphState.panX = mx - (mx - graphState.panX) * ratio;
+          graphState.panY = my - (my - graphState.panY) * ratio;
+          graphState.zoom = nextZoom;
+          applyGraphTransform();
+        }, { passive: false });
+      }
+
+      /* =======================================================================
+         [초기화] 페이지 최초 렌더링 및 초기 해시 라우팅
+         ======================================================================= */
+      renderAboutPage();
+      initProjectsPage();
+      navigateTo(parseHashRoute(), false);
+    })();
+  </script>
+</body>
+</html>
